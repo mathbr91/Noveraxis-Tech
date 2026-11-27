@@ -1,189 +1,315 @@
 <title>Noveraxis Stand</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
 <style>
-/* Noveraxis Tech — design system partilhado (Stand, Oficina, Rent)
-   Layout: barra lateral fixa em tinta escura + área de trabalho clara; a cor da marca do cliente (--brand) é o único acento. */
+/* Noveraxis Tech — design system partilhado (Stand, Oficina, Rent) · v2
+   Layout: barra lateral escura com brilho da marca + área de trabalho clara em cartões suaves.
+   A cor do cliente (--brand) gera gradientes, tons suaves e destaques; o resto é neutro azulado. */
 :root {
-  --bg: #F2F4F7; --surface: #FFFFFF; --surface-2: #E9EDF2; --line: #D9DFE7;
-  --fg: #111A27; --muted: #586474;
-  --side-bg: #0E1A2B; --side-fg: #B9C5D4; --side-fg-strong: #FFFFFF; --side-line: #1E2C41;
+  --bg: #F4F6FB; --surface: #FFFFFF; --surface-2: #EEF1F7; --surface-3: #E1E6F0; --line: #E4E8F0;
+  --fg: #0E1626; --muted: #637089;
+  --side-bg: #0A1120; --side-2: #141D31; --side-fg: #9AA8C0; --side-strong: #FFFFFF; --side-line: rgba(255,255,255,.08);
   --brand: #0B6E8F; --brand-fg: #FFFFFF;
-  --ok: #18794E; --ok-soft: #DDF3E7; --warn: #8A5A00; --warn-soft: #FBEFD0;
-  --crit: #B3261E; --crit-soft: #FBE2DF; --info: #2B5EA7; --info-soft: #DFE9F8;
-  --shadow: 0 1px 2px rgba(16,26,39,.06), 0 8px 24px rgba(16,26,39,.06);
-  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --ok: #12805A; --ok-soft: #DCF5EA; --warn: #9A6200; --warn-soft: #FDF0CF;
+  --crit: #C22F27; --crit-soft: #FCE4E1; --info: #2A5FB0; --info-soft: #E0EAFB; --violet: #6B4FC4; --violet-soft: #EBE6FB;
+  --shadow-1: 0 1px 2px rgba(15,23,41,.05), 0 2px 6px -2px rgba(15,23,41,.05);
+  --shadow-2: 0 2px 4px rgba(15,23,41,.04), 0 18px 40px -12px rgba(15,23,41,.16);
+  --glass: rgba(255,255,255,.78);
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --font-text: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --r: 10px;
+  --r: 16px; --r-sm: 10px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0B111A; --surface: #131B27; --surface-2: #1A2433; --line: #273347;
-  --fg: #E6EBF2; --muted: #96A3B5;
-  --side-bg: #080D15; --side-fg: #A9B6C7; --side-fg-strong: #FFFFFF; --side-line: #1A2434;
-  --ok: #5FD39A; --ok-soft: #123324; --warn: #F0C05A; --warn-soft: #3A2C0B;
-  --crit: #FF8A80; --crit-soft: #40161A; --info: #8DB7F5; --info-soft: #14253F;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark } }
+  --bg: #080C14; --surface: #111827; --surface-2: #182132; --surface-3: #212C41; --line: #232E43;
+  --fg: #E8EDF6; --muted: #93A0B8;
+  --side-bg: #060910; --side-2: #101827; --side-fg: #8E9BB3; --side-line: rgba(255,255,255,.07);
+  --ok: #5AD8A0; --ok-soft: #0F3325; --warn: #F2C35D; --warn-soft: #3B2D0C;
+  --crit: #FF8E85; --crit-soft: #42171A; --info: #8FB9F8; --info-soft: #14274A; --violet: #B6A3F5; --violet-soft: #281F4D;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.4); --shadow-2: 0 18px 40px -12px rgba(0,0,0,.6);
+  --glass: rgba(17,24,39,.78); color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0B111A; --surface: #131B27; --surface-2: #1A2433; --line: #273347;
-  --fg: #E6EBF2; --muted: #96A3B5;
-  --side-bg: #080D15; --side-fg: #A9B6C7; --side-fg-strong: #FFFFFF; --side-line: #1A2434;
-  --ok: #5FD39A; --ok-soft: #123324; --warn: #F0C05A; --warn-soft: #3A2C0B;
-  --crit: #FF8A80; --crit-soft: #40161A; --info: #8DB7F5; --info-soft: #14253F;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark }
+  --bg: #080C14; --surface: #111827; --surface-2: #182132; --surface-3: #212C41; --line: #232E43;
+  --fg: #E8EDF6; --muted: #93A0B8;
+  --side-bg: #060910; --side-2: #101827; --side-fg: #8E9BB3; --side-line: rgba(255,255,255,.07);
+  --ok: #5AD8A0; --ok-soft: #0F3325; --warn: #F2C35D; --warn-soft: #3B2D0C;
+  --crit: #FF8E85; --crit-soft: #42171A; --info: #8FB9F8; --info-soft: #14274A; --violet: #B6A3F5; --violet-soft: #281F4D;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.4); --shadow-2: 0 18px 40px -12px rgba(0,0,0,.6);
+  --glass: rgba(17,24,39,.78); color-scheme: dark }
+:root[data-theme="light"] { color-scheme: light }
+:root { /* derivados da marca */
+  --brand-deep: color-mix(in srgb, var(--brand) 62%, #04060C);
+  --brand-lift: color-mix(in srgb, var(--brand) 78%, #FFFFFF);
+  --brand-soft: color-mix(in srgb, var(--brand) 13%, var(--surface));
+  --brand-ink: color-mix(in srgb, var(--brand) 62%, var(--fg));
+}
 
 *, *::before, *::after { box-sizing: border-box }
-html, body { height: 100% }
+html, body, #nx-root { height: 100% }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font-text); -webkit-font-smoothing: antialiased }
-h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -.01em }
-h1 { font-size: 22px; font-weight: 600 } h2 { font-size: 15px; font-weight: 600 } h3 { font-size: 13px; font-weight: 600 }
-p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font: inherit; color: inherit }
-:root { --link: color-mix(in srgb, var(--brand) 65%, var(--fg)) }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -.015em }
+h1 { font-size: 20px; font-weight: 700 } h2 { font-size: 15.5px; font-weight: 700 } h3 { font-size: 13px; font-weight: 700 }
+p { margin: 0 } a { color: var(--brand-ink) } button, input, select, textarea { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px }
 .nx-num { font-variant-numeric: tabular-nums; white-space: nowrap }
 .nx-muted { color: var(--muted) } .nx-small { font-size: 12px }
 .nx-ico { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+@keyframes nx-rise { from { opacity: .0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes nx-grow { from { transform: scaleY(.02) } to { transform: none } }
+@keyframes nx-wide { from { transform: scaleX(.02) } to { transform: none } }
+@keyframes nx-pop { from { opacity: 0; transform: translateY(6px) scale(.98) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 
-/* Shell */
-.nx-shell { display: grid; grid-template-columns: 244px minmax(0, 1fr); min-height: 100% }
-.nx-side { background: var(--side-bg); color: var(--side-fg); display: flex; flex-direction: column; gap: 18px; padding: 18px 12px; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto }
-.nx-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px; border-bottom: 1px solid var(--side-line) }
-.nx-logo { width: 38px; height: 38px; border-radius: 9px; background: var(--brand); color: var(--brand-fg); display: grid; place-items: center; font: 600 15px var(--font-display); flex: none; overflow: hidden }
+/* ---------- Shell ---------- */
+.nx-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100% }
+.nx-side { background: radial-gradient(420px 260px at 0% 0%, color-mix(in srgb, var(--brand) 38%, transparent), transparent 70%), linear-gradient(180deg, var(--side-bg), var(--side-2)); color: var(--side-fg); display: flex; flex-direction: column; gap: 20px; padding: 20px 14px 16px; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto }
+.nx-brand { display: flex; align-items: center; gap: 12px; padding: 2px 6px }
+.nx-logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(140deg, var(--brand-lift), var(--brand) 55%, var(--brand-deep)); color: var(--brand-fg); display: grid; place-items: center; font: 700 15px var(--font-display); flex: none; overflow: hidden; box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--brand) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.25) }
 .nx-logo img { width: 100%; height: 100%; object-fit: contain; background: #fff }
-.nx-brand-name { color: var(--side-fg-strong); font: 600 14px/1.25 var(--font-display); overflow-wrap: anywhere }
-.nx-brand-sub { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .75 }
-.nx-nav { display: flex; flex-direction: column; gap: 2px }
-.nx-nav a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; color: inherit; text-decoration: none; font-weight: 500 }
-.nx-nav a:hover { background: var(--side-line); color: var(--side-fg-strong) }
-.nx-nav a[aria-current="page"] { background: var(--brand); color: var(--brand-fg) }
-.nx-nav .nx-count { margin-left: auto; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,.14) }
-.nx-side-foot { margin-top: auto; border-top: 1px solid var(--side-line); padding: 12px 8px 0; display: flex; flex-direction: column; gap: 8px; font-size: 12px }
-.nx-user { display: flex; align-items: center; gap: 10px }
-.nx-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--side-line); color: var(--side-fg-strong); display: grid; place-items: center; font-weight: 600; font-size: 12px; flex: none }
-.nx-user b { color: var(--side-fg-strong); display: block; font-weight: 600 }
-.nx-side-foot button { background: none; border: 1px solid var(--side-line); color: inherit; border-radius: 7px; padding: 6px 8px; cursor: pointer; display: flex; gap: 8px; align-items: center; justify-content: center }
-.nx-side-foot button:hover { color: var(--side-fg-strong); border-color: var(--side-fg) }
-.nx-powered { opacity: .6; font-size: 11px; text-align: center }
-.nx-main { min-width: 0; display: flex; flex-direction: column }
-.nx-top { display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5 }
-.nx-top h1 { font-size: 17px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.nx-btn.nx-menu-btn { display: none }
-.nx-demo-pill { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; text-decoration: none }
-.nx-page { padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; max-width: 1280px; width: 100%; margin-inline: auto }
-@media (min-width: 900px) { .nx-page, .nx-top { padding-left: 28px; padding-right: 28px } }
-@media (max-width: 899px) {
+.nx-brand-name { color: var(--side-strong); font: 700 14.5px/1.2 var(--font-display); overflow-wrap: anywhere }
+.nx-brand-sub { font-size: 11px; letter-spacing: .04em; opacity: .8; margin-top: 2px }
+.nx-nav { display: flex; flex-direction: column; gap: 3px }
+.nx-nav-label { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; padding: 10px 12px 6px; opacity: .6; font-weight: 600 }
+.nx-nav a { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 10px; color: inherit; text-decoration: none; font-weight: 500; transition: background .15s, color .15s }
+.nx-nav a:hover { background: rgba(255,255,255,.06); color: var(--side-strong) }
+.nx-nav a[aria-current="page"] { background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 85%, #fff 0%), color-mix(in srgb, var(--brand) 55%, transparent)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 18px -10px var(--brand) }
+.nx-nav .nx-count { margin-left: auto; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: rgba(255,255,255,.12); color: var(--side-strong) }
+.nx-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px }
+.nx-side-card { border: 1px solid var(--side-line); background: rgba(255,255,255,.04); border-radius: 12px; padding: 12px; font-size: 12px; display: flex; flex-direction: column; gap: 6px }
+.nx-side-card b { color: var(--side-strong); font-weight: 600 } .nx-side-card a { color: var(--side-strong); font-weight: 600 }
+.nx-user { display: flex; align-items: center; gap: 10px; padding: 0 4px; font-size: 12px }
+.nx-user b { color: var(--side-strong); display: block; font-weight: 600; font-size: 13px }
+.nx-user button { margin-left: auto; background: none; border: 0; color: inherit; cursor: pointer; padding: 8px; border-radius: 8px; display: grid }
+.nx-user button:hover { background: rgba(255,255,255,.08); color: var(--side-strong) }
+.nx-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--font-display); flex: none; color: #fff; background: var(--av, #5B6B8A) }
+.nx-avatar.sm { width: 26px; height: 26px; font-size: 10px } .nx-avatar.lg { width: 44px; height: 44px; font-size: 14px }
+.nx-main { min-width: 0; display: flex; flex-direction: column; background: radial-gradient(900px 420px at 100% -80px, color-mix(in srgb, var(--brand) 10%, transparent), transparent 65%) }
+.nx-top { display: flex; align-items: center; gap: 14px; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15 }
+.nx-top-title { min-width: 0; flex: 0 1 auto } .nx-top-title h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .nx-top-title span { font-size: 12px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.nx-search { position: relative; flex: 1 1 260px; max-width: 420px; margin-left: auto }
+.nx-search .nx-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none }
+.nx-search input { width: 100%; padding: 9px 12px 9px 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); outline-offset: 0 }
+.nx-search input:focus { background: var(--surface); outline: 2px solid var(--brand-ink); border-color: transparent }
+.nx-top-actions { display: flex; gap: 6px; align-items: center }
+.nx-iconbtn { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; cursor: pointer; position: relative; color: var(--fg); flex: none }
+.nx-iconbtn:hover { border-color: var(--muted) }
+.nx-iconbtn .dot { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--crit); color: #fff; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--surface) }
+:root[data-theme="dark"] .nx-iconbtn .dot { color: #1A0606 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nx-iconbtn .dot { color: #1A0606 } }
+.nx-menu-btn { display: none }
+.nx-popwrap { position: relative }
+.nx-pop { position: absolute; right: 0; top: calc(100% + 10px); width: min(380px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-2); padding: 8px; z-index: 40; animation: nx-pop .16s ease both; max-height: min(70vh, 520px); overflow-y: auto }
+.nx-search .nx-pop { left: 0; right: auto; width: 100% }
+.nx-pop-head { padding: 8px 10px; font: 700 13px var(--font-display); display: flex; justify-content: space-between; align-items: center }
+.nx-pop a { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 10px; text-decoration: none; color: inherit }
+.nx-pop a:hover, .nx-pop a:focus-visible { background: var(--surface-2) }
+.nx-pop b { display: block; font-weight: 600 }
+.nx-page { padding-block: 22px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; max-width: 1360px; width: 100%; margin-inline: auto }
+.nx-page > * { animation: nx-rise .4s cubic-bezier(.2,.7,.2,1) both }
+.nx-page > *:nth-child(2) { animation-delay: .04s } .nx-page > *:nth-child(3) { animation-delay: .08s } .nx-page > *:nth-child(4) { animation-delay: .12s } .nx-page > *:nth-child(n+5) { animation-delay: .16s }
+@media (min-width: 960px) { .nx-page, .nx-top { padding-left: 30px; padding-right: 30px } }
+@media (max-width: 959px) {
   .nx-shell { grid-template-columns: minmax(0, 1fr) }
-  .nx-side { position: fixed; inset: 0 auto 0 0; width: min(280px, 84vw); z-index: 30; transform: translateX(-102%); transition: transform .18s ease; padding-top: calc(18px + env(safe-area-inset-top, 0px)) }
-  .nx-shell.is-open .nx-side { transform: none }
-  .nx-shell.is-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20 }
-  .nx-btn.nx-menu-btn { display: inline-flex }
+  .nx-side { position: fixed; inset: 0 auto 0 0; width: min(288px, 86vw); z-index: 30; transform: translateX(-102%); transition: transform .2s ease; padding-top: calc(20px + env(safe-area-inset-top, 0px)) }
+  .nx-shell.is-open .nx-side { transform: none; box-shadow: var(--shadow-2) }
+  .nx-shell.is-open::after { content: ""; position: fixed; inset: 0; background: rgba(4,8,16,.55); z-index: 20; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px) }
+  .nx-iconbtn.nx-menu-btn { display: grid }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+@media (max-width: 720px) { .nx-search { display: none } .nx-top-actions { margin-left: auto } .nx-top-title span { display: none } }
 
-/* Elementos */
-.nx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 550; white-space: nowrap; text-decoration: none; color: var(--fg) }
-.nx-btn:hover { border-color: var(--muted) }
-.nx-btn.is-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-fg) }
-.nx-btn.is-primary:hover { filter: brightness(1.08) }
+/* ---------- Elementos ---------- */
+.nx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 15px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--fg); box-shadow: var(--shadow-1); transition: transform .12s, box-shadow .12s, border-color .12s, filter .12s }
+.nx-btn:hover { border-color: color-mix(in srgb, var(--muted) 60%, var(--line)); transform: translateY(-1px) }
+.nx-btn:active { transform: none }
+.nx-btn.is-primary { background: linear-gradient(180deg, var(--brand-lift), var(--brand)); border-color: var(--brand); color: var(--brand-fg); box-shadow: 0 8px 18px -8px var(--brand), inset 0 1px 0 rgba(255,255,255,.25) }
+.nx-btn.is-primary:hover { filter: brightness(1.06) }
 .nx-btn.is-danger { color: var(--crit); border-color: color-mix(in srgb, var(--crit) 40%, var(--line)) }
-.nx-btn.is-ghost { border-color: transparent; background: none; padding: 6px 8px }
-.nx-btn.is-sm { padding: 5px 10px; font-size: 13px }
-.nx-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0 }
-.nx-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap }
+.nx-btn.is-ghost { border-color: transparent; background: none; padding: 7px 9px; box-shadow: none }
+.nx-btn.is-ghost:hover { background: var(--surface-2); transform: none }
+.nx-btn.is-sm { padding: 6px 11px; font-size: 13px; border-radius: 9px }
+.nx-btn.is-glass { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.28); color: inherit; box-shadow: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
+.nx-btn.is-glass:hover { background: rgba(255,255,255,.26) }
+.nx-btn.is-solid { background: #fff; color: #0E1626; border-color: #fff }
+.nx-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; box-shadow: var(--shadow-1) }
+.nx-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap }
+.nx-card-head p { font-size: 12px; color: var(--muted); margin-top: 2px }
 .nx-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
 .nx-spread { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap }
-.nx-grid { display: grid; gap: 14px }
+.nx-grid { display: grid; gap: 16px }
 .nx-grid.c2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) }
-.nx-grid.kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) }
-.nx-split { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) }
-@media (max-width: 1050px) { .nx-split { grid-template-columns: minmax(0, 1fr) } }
-.nx-kpi { display: flex; flex-direction: column; gap: 4px }
-.nx-kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600 }
-.nx-kpi-value { font: 600 24px/1.2 var(--font-display); font-variant-numeric: tabular-nums }
+.nx-grid.c3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) }
+.nx-grid.kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) } .nx-grid.kpis.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+@media (max-width: 1100px) { .nx-grid.kpis, .nx-grid.kpis.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.nx-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) }
+@media (max-width: 1080px) { .nx-split { grid-template-columns: minmax(0, 1fr) } }
+
+/* Hero do painel */
+.nx-hero { position: relative; overflow: hidden; border-radius: 22px; padding: 26px 28px; color: var(--brand-fg); background: radial-gradient(520px 260px at 88% 10%, rgba(255,255,255,.22), transparent 70%), linear-gradient(115deg, var(--brand-deep), var(--brand) 58%, var(--brand-lift)); box-shadow: 0 22px 44px -22px var(--brand); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center }
+.nx-hero h2 { font-size: clamp(20px, 2.6vw, 27px); font-weight: 700; letter-spacing: -.02em }
+.nx-hero p { opacity: .88; margin-top: 6px; max-width: 58ch; font-size: 14.5px }
+.nx-hero .nx-row { margin-top: 18px }
+.nx-hero-eyebrow { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; font-weight: 600; margin-bottom: 6px; display: block }
+.nx-hero-art { width: clamp(220px, 30vw, 380px); margin: -14px -18px -22px 0; filter: drop-shadow(0 18px 18px rgba(0,0,0,.28)) }
+.nx-hero-art svg { width: 100%; height: auto; display: block }
+@media (max-width: 760px) { .nx-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 20px } .nx-hero-art { display: none } }
+
+/* KPI */
+.nx-kpi { display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; transition: transform .15s, box-shadow .15s }
+.nx-kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-2) }
+.nx-kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px }
+.nx-chipico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-ink); flex: none }
+.nx-chipico.ok { background: var(--ok-soft); color: var(--ok) } .nx-chipico.warn { background: var(--warn-soft); color: var(--warn) } .nx-chipico.info { background: var(--info-soft); color: var(--info) } .nx-chipico.violet { background: var(--violet-soft); color: var(--violet) } .nx-chipico.crit { background: var(--crit-soft); color: var(--crit) }
+.nx-kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 500 }
+.nx-kpi-value { font: 700 27px/1.15 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em }
+.nx-kpi-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 30px }
 .nx-kpi-sub { font-size: 12px; color: var(--muted) }
-.nx-delta-up { color: var(--ok); font-weight: 600 } .nx-delta-down { color: var(--crit); font-weight: 600 }
-.nx-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--muted); white-space: nowrap }
+.nx-trend { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap }
+.nx-trend.up { background: var(--ok-soft); color: var(--ok) } .nx-trend.down { background: var(--crit-soft); color: var(--crit) }
+.nx-spark { width: 92px; height: 30px; flex: none } .nx-spark path.l { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round } .nx-spark path.a { fill: color-mix(in srgb, var(--brand) 16%, transparent); stroke: none } .nx-spark circle { fill: var(--brand); stroke: var(--surface); stroke-width: 2 }
+.nx-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--muted); white-space: nowrap }
 .nx-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
 .nx-badge.ok { background: var(--ok-soft); color: var(--ok) } .nx-badge.warn { background: var(--warn-soft); color: var(--warn) }
-.nx-badge.crit { background: var(--crit-soft); color: var(--crit) } .nx-badge.info { background: var(--info-soft); color: var(--info) }
-.nx-table-wrap { overflow-x: auto; margin: 0 -16px -16px; border-top: 1px solid var(--line) }
+.nx-badge.crit { background: var(--crit-soft); color: var(--crit) } .nx-badge.info { background: var(--info-soft); color: var(--info) } .nx-badge.violet { background: var(--violet-soft); color: var(--violet) }
+.nx-badge.plain::before { display: none }
+.nx-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); font-size: 12px; font-weight: 500; white-space: nowrap }
+.nx-tag .nx-ico { width: 14px; height: 14px; color: var(--muted) }
+.nx-seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px }
+.nx-seg button { border: 0; background: none; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 12.5px; cursor: pointer; color: var(--muted); display: inline-flex; gap: 6px; align-items: center }
+.nx-seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-1) }
+
+/* Tabelas */
+.nx-table-wrap { overflow-x: auto; margin: 0 -18px -18px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r) }
+.nx-table-wrap.flush { margin-top: -18px; border-top: 0; border-radius: var(--r) }
 .nx-table { width: 100%; border-collapse: collapse; font-size: 13.5px }
-.nx-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 9px 16px; white-space: nowrap; background: var(--surface-2) }
-.nx-table td { padding: 10px 16px; border-top: 1px solid var(--line); vertical-align: middle }
-.nx-table tr[data-href] { cursor: pointer } .nx-table tr[data-href]:hover td { background: color-mix(in srgb, var(--brand) 6%, var(--surface)) }
+.nx-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; padding: 11px 18px; white-space: nowrap; background: color-mix(in srgb, var(--surface-2) 60%, var(--surface)) }
+.nx-table td { padding: 12px 18px; border-top: 1px solid var(--line); vertical-align: middle }
+.nx-table tr[data-href] { cursor: pointer } .nx-table tr[data-href]:hover td { background: var(--brand-soft) }
 .nx-table .r, .nx-table th.r { text-align: right }
-.nx-table tfoot td { font-weight: 600; background: var(--surface-2) }
-.nx-thumb { width: 64px; height: 42px; border-radius: 7px; display: grid; place-items: center; flex: none; background: var(--surface-2) }
-.nx-thumb svg { width: 86%; height: auto } .nx-thumb.lg { width: 100%; max-width: 300px; height: auto; aspect-ratio: 16/9; border-radius: var(--r) }
-.nx-veh { display: flex; align-items: center; gap: 12px; min-width: 220px }
-.nx-veh b { display: block; font-weight: 600 }
-.nx-input, .nx-select, .nx-textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); min-width: 0 }
-.nx-input:focus, .nx-select:focus, .nx-textarea:focus { outline: 2px solid var(--link); outline-offset: 0; border-color: transparent }
+.nx-table tfoot td { font-weight: 700; background: color-mix(in srgb, var(--surface-2) 60%, var(--surface)) }
+.nx-veh { display: flex; align-items: center; gap: 12px; min-width: 230px } .nx-veh b { display: block; font-weight: 600 }
+.nx-person { display: flex; align-items: center; gap: 10px; min-width: 0 } .nx-person b { display: block; font-weight: 600 }
+
+/* Palco e ilustração de viaturas */
+.nx-stage { position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 95% at 50% 0%, var(--surface) 0%, var(--surface-2) 58%, var(--surface-3) 100%) }
+.nx-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--fg) 7%, transparent)) }
+.nx-stage > svg { width: 88%; height: auto; position: relative; z-index: 1 }
+.nx-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1 } .nx-stage.has-foto::after { display: none }
+.nx-stage-br { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: flex; gap: 6px }
+.nx-stage.thumb { width: 76px; height: 48px; border-radius: 10px; flex: none } .nx-stage.thumb::after { display: none }
+.nx-stage.hero { border-radius: var(--r); aspect-ratio: 16/9; background: radial-gradient(120% 95% at 50% 0%, var(--surface) 0%, color-mix(in srgb, var(--brand) 9%, var(--surface-2)) 60%, color-mix(in srgb, var(--brand) 16%, var(--surface-3)) 100%) }
+.nx-stage-tl, .nx-stage-tr { position: absolute; top: 12px; z-index: 2 } .nx-stage-tl { left: 12px } .nx-stage-tr { right: 12px }
+
+/* Cartões de viatura (montra) */
+.nx-vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr)); gap: 16px }
+.nx-vcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; box-shadow: var(--shadow-1); transition: transform .16s, box-shadow .16s, border-color .16s }
+.nx-vcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: color-mix(in srgb, var(--brand) 35%, var(--line)) }
+.nx-vcard .nx-stage { aspect-ratio: 16/9.6 } .nx-vcard:hover .nx-stage > svg { transform: scale(1.04) } .nx-vcard .nx-stage > svg { transition: transform .25s }
+.nx-vcard-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
+.nx-vcard h3 { font-size: 15px } .nx-vcard-price { font: 700 19px var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em }
+.nx-vcard-foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 8px }
+.nx-tags { display: flex; gap: 6px; flex-wrap: wrap }
+
+/* Formulários */
+.nx-input, .nx-select, .nx-textarea { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); min-width: 0 }
+.nx-input:focus, .nx-select:focus, .nx-textarea:focus { outline: 2px solid var(--brand-ink); outline-offset: 0; border-color: transparent }
 .nx-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
-.nx-toolbar .nx-input { flex: 1 1 200px; width: auto } .nx-toolbar .nx-select { flex: 0 1 180px; width: auto }
+.nx-toolbar .nx-input { flex: 1 1 220px; width: auto } .nx-toolbar .nx-select { flex: 0 1 170px; width: auto }
 .nx-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
-.nx-field { display: flex; flex-direction: column; gap: 4px; grid-column: span 2; min-width: 0 }
+.nx-field { display: flex; flex-direction: column; gap: 5px; grid-column: span 2; min-width: 0 }
 .nx-field.half { grid-column: span 1 } @media (max-width: 520px) { .nx-field.half { grid-column: span 2 } }
 .nx-field label { font-size: 12px; font-weight: 600; color: var(--muted) }
 .nx-field .hint { font-size: 11.5px; color: var(--muted) }
 .nx-check { flex-direction: row; align-items: center; gap: 8px } .nx-check label { font-size: 13px; color: var(--fg); font-weight: 500 }
-.nx-list { display: flex; flex-direction: column } .nx-list > * { padding: 10px 0; border-top: 1px solid var(--line) } .nx-list > *:first-child { border-top: 0; padding-top: 0 }
-.nx-alert { display: flex; gap: 10px; align-items: flex-start; text-decoration: none; color: inherit }
-.nx-alert .nx-ico { margin-top: 2px } .nx-alert.warn .nx-ico { color: var(--warn) } .nx-alert.crit .nx-ico { color: var(--crit) } .nx-alert.info .nx-ico { color: var(--info) }
-.nx-alert b { display: block; font-weight: 600 }
-.nx-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 16px; margin: 0 }
-.nx-dl dt { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600 } .nx-dl dd { margin: 2px 0 0; font-weight: 550 }
-.nx-fin { display: flex; flex-direction: column; gap: 7px }
+.nx-range { width: 100%; accent-color: var(--brand) }
+.nx-list { display: flex; flex-direction: column } .nx-list > * { padding: 11px 0; border-top: 1px solid var(--line) } .nx-list > *:first-child { border-top: 0; padding-top: 0 } .nx-list > *:last-child { padding-bottom: 0 }
+.nx-alert { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; color: inherit }
+.nx-alert .nx-chipico { width: 32px; height: 32px; border-radius: 9px } .nx-alert b { display: block; font-weight: 600 }
+.nx-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 10px; margin: 0 }
+.nx-dl > div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center }
+.nx-dl .nx-ico { color: var(--brand-ink) }
+.nx-dl dt { font-size: 11px; color: var(--muted); font-weight: 500 } .nx-dl dd { margin: 0; font-weight: 600 }
+.nx-fin { display: flex; flex-direction: column; gap: 8px }
 .nx-fin > div { display: flex; justify-content: space-between; gap: 12px }
-.nx-fin .total { border-top: 1px solid var(--line); padding-top: 8px; font-weight: 650; font-size: 15px }
+.nx-fin .total { border-top: 1px solid var(--line); padding-top: 10px; font-weight: 700; font-size: 16px; font-family: var(--font-display) }
 .nx-pos { color: var(--ok) } .nx-neg { color: var(--crit) }
 .nx-empty { text-align: center; padding: 28px 12px; color: var(--muted) }
-.nx-note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px }
+.nx-note { font-size: 12px; color: var(--muted); background: var(--surface-2); border-radius: 10px; padding: 9px 12px }
+.nx-stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: var(--surface) }
+.nx-stack span { min-width: 3px; transition: flex-grow .25s } .nx-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted) }
+.nx-legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; margin-right: 6px }
+.nx-timeline { display: flex; flex-direction: column } .nx-timeline > div { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding-bottom: 14px; position: relative }
+.nx-timeline > div::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); margin: 5px 4px 0; box-shadow: 0 0 0 4px var(--brand-soft) }
+.nx-timeline > div:not(:last-child)::after { content: ""; position: absolute; left: 8.5px; top: 20px; bottom: 0; width: 1.5px; background: var(--line) }
+.nx-timeline b { font-weight: 600; display: block }
 
 /* Gráficos */
 .nx-chart { width: 100%; height: auto; display: block }
 .nx-chart text { fill: var(--muted); font: 11px var(--font-text); font-variant-numeric: tabular-nums } .nx-chart text.v { fill: var(--fg); font-weight: 600 }
-.nx-chart .grid { stroke: var(--line); stroke-width: 1 } .nx-chart .bar { fill: var(--brand) } .nx-chart .bar.dim { fill: color-mix(in srgb, var(--brand) 55%, var(--surface)) }
-.nx-chart g.b:hover .bar { filter: brightness(1.15) } .nx-chart .hit { fill: transparent }
-.nx-hbar { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 0 }
-.nx-hbar-track { height: 12px; border-radius: 4px; background: var(--surface-2); overflow: hidden } .nx-hbar-fill { height: 100%; border-radius: 0 4px 4px 0; min-width: 2px }
-.nx-tip { position: fixed; z-index: 60; pointer-events: none; background: var(--fg); color: var(--bg); padding: 6px 9px; border-radius: 7px; font-size: 12px; max-width: 240px; white-space: pre-line; box-shadow: var(--shadow) }
+.nx-chart .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4 } .nx-chart .grid.base { stroke-dasharray: none }
+.nx-chart .bar { transform-box: fill-box; transform-origin: bottom; animation: nx-grow .6s cubic-bezier(.2,.8,.2,1) both } .nx-chart g.b:hover .bar { filter: brightness(1.12) } .nx-chart .hit { fill: transparent } .nx-chart g.b:hover .hit { fill: color-mix(in srgb, var(--brand) 6%, transparent) }
+.nx-donut { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: center } .nx-donut svg { width: 168px; height: 168px; flex: none }
+.nx-donut text.big { font: 700 30px var(--font-display); fill: var(--fg) } .nx-donut text.sub { font: 11.5px var(--font-text); fill: var(--muted) }
+.nx-donut-legend { display: flex; flex-direction: column; gap: 10px; flex: 1 1 150px } .nx-donut-legend div { display: flex; align-items: center; gap: 9px } .nx-donut-legend i { width: 10px; height: 10px; border-radius: 3px; flex: none } .nx-donut-legend b { margin-left: auto; font-variant-numeric: tabular-nums }
+.nx-hbar { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 0 }
+.nx-track { height: 9px; border-radius: 5px; background: var(--surface-2); overflow: hidden } .nx-fill { height: 100%; border-radius: 5px; min-width: 3px; transform-origin: left; animation: nx-wide .6s cubic-bezier(.2,.8,.2,1) both; background: linear-gradient(90deg, var(--brand), var(--brand-lift)) }
+.nx-tip { position: fixed; z-index: 80; pointer-events: none; background: #0E1626; color: #F2F5FA; padding: 8px 11px; border-radius: 10px; font-size: 12px; max-width: 250px; white-space: pre-line; box-shadow: var(--shadow-2); line-height: 1.5 }
 
 /* Kanban */
-.nx-kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px }
-.nx-col { background: var(--surface-2); border-radius: var(--r); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 160px }
-.nx-col.is-over { outline: 2px dashed var(--link) }
-.nx-col-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 12.5px; padding: 2px 4px }
-.nx-lead { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 5px; cursor: grab }
-.nx-lead b { font-weight: 600 } .nx-lead .nx-select { padding: 4px 6px; font-size: 12px }
+.nx-kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 10px; align-items: start }
+.nx-col { background: color-mix(in srgb, var(--surface-2) 70%, transparent); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 180px }
+.nx-col.is-over { outline: 2px dashed var(--brand-ink); outline-offset: -2px }
+.nx-col-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 4px } .nx-col-head b { font: 700 13px var(--font-display); display: flex; gap: 8px; align-items: center } .nx-col-head i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)) }
+.nx-lead { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 12px; display: flex; flex-direction: column; gap: 9px; cursor: grab; box-shadow: var(--shadow-1); transition: transform .12s, box-shadow .12s }
+.nx-lead:hover { transform: translateY(-2px); box-shadow: var(--shadow-2) }
+.nx-lead-car { display: flex; gap: 10px; align-items: center; background: var(--surface-2); border-radius: 10px; padding: 6px 10px 6px 6px; font-size: 12.5px } .nx-lead-car .nx-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1 } .nx-stage.has-foto::after { display: none }
+.nx-stage-br { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: flex; gap: 6px }
+.nx-stage.thumb { width: 54px; height: 36px; background: var(--surface) }
+.nx-lead .nx-select { padding: 5px 8px; font-size: 12px; border-radius: 8px }
 .nx-late { color: var(--crit); font-weight: 600 }
+.nx-next { display: flex; gap: 7px; align-items: flex-start; font-size: 12.5px } .nx-next .nx-ico { width: 15px; height: 15px; margin-top: 2px; color: var(--muted) } .nx-next.nx-late .nx-ico { color: var(--crit) }
 
 /* Modal, toast */
-.nx-overlay { position: fixed; inset: 0; background: rgba(8,13,21,.55); z-index: 50; display: grid; place-items: center; padding: 16px; overflow-y: auto }
-.nx-modal { background: var(--surface); border-radius: 14px; width: min(560px, 100%); box-shadow: var(--shadow); display: flex; flex-direction: column; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px) }
-.nx-modal-head { padding: 16px 18px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px }
-.nx-modal-body { padding: 14px 18px; overflow-y: auto } .nx-modal-foot { padding: 12px 18px 16px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap }
+.nx-overlay { position: fixed; inset: 0; background: rgba(6,10,18,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); z-index: 50; display: grid; place-items: center; padding: 16px; overflow-y: auto }
+.nx-modal { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; width: min(580px, 100%); box-shadow: var(--shadow-2); display: flex; flex-direction: column; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); animation: nx-pop .2s ease both }
+.nx-modal-head { padding: 20px 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px } .nx-modal-head h2 { font-size: 18px }
+.nx-modal-body { padding: 16px 22px; overflow-y: auto } .nx-modal-foot { padding: 12px 22px 20px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap }
 .nx-toasts { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: flex; flex-direction: column; gap: 8px }
-.nx-toast { background: var(--fg); color: var(--bg); padding: 10px 14px; border-radius: 9px; box-shadow: var(--shadow); font-weight: 500; max-width: 320px }
+.nx-toast { background: #0E1626; color: #F2F5FA; padding: 11px 15px; border-radius: 12px; box-shadow: var(--shadow-2); font-weight: 500; max-width: 320px; display: flex; gap: 10px; align-items: center; animation: nx-pop .2s ease both; border: 1px solid rgba(255,255,255,.1) }
+.nx-toast .nx-ico { color: #5AD8A0 }
+.nx-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.nx-swatches button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; transition: transform .12s }
+.nx-swatches button:hover { transform: scale(1.12) } .nx-swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--fg) }
+.nx-swatches input[type="color"]::-webkit-color-swatch-wrapper { padding: 0 } .nx-swatches input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50% } .nx-swatches input[type="color"]::-moz-color-swatch { border: 0; border-radius: 50% }
+.nx-swatches input[type="color"] { -webkit-appearance: none; appearance: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; cursor: pointer; overflow: hidden }
 
 /* Login */
-.nx-login { min-height: 100%; display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); background: var(--side-bg) }
-.nx-login-card { background: var(--surface); border-radius: 16px; padding: 26px; width: min(520px, 100%); display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow) }
-.nx-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px }
-.nx-pick button { text-align: left; padding: 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; display: flex; gap: 10px; align-items: center }
-.nx-pick button[aria-pressed="true"] { border-color: var(--pick, var(--brand)); background: color-mix(in srgb, var(--pick, var(--brand)) 8%, var(--surface)) }
+.nx-login { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: var(--bg) }
+.nx-login-hero { position: relative; overflow: hidden; color: #fff; padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: radial-gradient(700px 420px at 12% 0%, color-mix(in srgb, var(--brand) 85%, #fff 0%), transparent 70%), radial-gradient(600px 400px at 100% 100%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 70%), linear-gradient(160deg, #070B14, #0E1730) }
+.nx-login-hero h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; max-width: 14ch; overflow-wrap: anywhere }
+.nx-login-hero p { opacity: .82; font-size: 15.5px; max-width: 44ch; margin-top: 14px }
+.nx-login-art { margin: 0 -6% -2% -2%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)) } .nx-login-art svg { width: 100%; max-width: 540px; height: auto; display: block }
+.nx-login-feats { display: flex; gap: 10px; flex-wrap: wrap } .nx-login-feats span { display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); font-size: 12.5px; font-weight: 500 }
+.nx-login-side { display: grid; place-items: center; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px)) }
+.nx-login-card { width: min(440px, 100%); display: flex; flex-direction: column; gap: 18px }
+.nx-login-card h2 { font-size: 24px; letter-spacing: -.02em }
+.nx-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px }
+.nx-pick button { text-align: left; padding: 11px 12px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; display: flex; gap: 10px; align-items: center; transition: border-color .12s, background .12s }
+.nx-pick button[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft) }
 .nx-pick b { display: block; font-weight: 600 }
-.nx-swatches { display: flex; gap: 8px; flex-wrap: wrap } .nx-swatches button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer }
+.nx-custom { border: 1px dashed color-mix(in srgb, var(--brand) 45%, var(--line)); background: var(--brand-soft); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px }
+.nx-custom .nx-input { font-weight: 600; font-size: 15px }
+@media (max-width: 900px) { .nx-login { grid-template-columns: minmax(0, 1fr) } .nx-login-hero { padding: 26px 20px; gap: 18px } .nx-login-art, .nx-login-feats { display: none } .nx-login-hero h1 { font-size: 26px; max-width: none } }
 
 /* Documento imprimível */
-.nx-doc { background: #fff; color: #111A27; border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 4vw, 44px); max-width: 820px; width: 100%; margin-inline: auto; display: flex; flex-direction: column; gap: 22px; font-size: 13.5px }
-.nx-doc h2 { font-size: 18px } .nx-doc .nx-muted, .nx-doc dt { color: #586474 }
-.nx-doc-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid var(--brand); padding-bottom: 16px }
-.nx-doc table { width: 100%; border-collapse: collapse } .nx-doc td, .nx-doc th { padding: 7px 0; border-bottom: 1px solid #D9DFE7; text-align: left } .nx-doc td.r, .nx-doc th.r { text-align: right }
-.nx-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px } .nx-sign div { border-top: 1px solid #111A27; padding-top: 6px; font-size: 12px; text-align: center }
+.nx-doc { background: #fff; color: #0E1626; border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 4vw, 48px); max-width: 820px; width: 100%; margin-inline: auto; display: flex; flex-direction: column; gap: 22px; font-size: 13.5px; box-shadow: var(--shadow-2) }
+.nx-doc h2 { font-size: 20px } .nx-doc h3 { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; color: #637089; margin-bottom: 6px } .nx-doc .nx-muted { color: #637089 }
+.nx-doc-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 3px solid var(--brand); padding-bottom: 18px }
+.nx-doc table { width: 100%; border-collapse: collapse } .nx-doc td { padding: 8px 0; border-bottom: 1px solid #E4E8F0; text-align: left } .nx-doc td.r { text-align: right }
+.nx-doc-total { background: #F4F6FB; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 700 } .nx-doc-total span:last-child { font: 700 22px var(--font-display) }
+.nx-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px } .nx-sign div { border-top: 1px solid #0E1626; padding-top: 6px; font-size: 12px; text-align: center }
+@media (max-width: 520px) { .nx-table th, .nx-table td { padding-left: 12px; padding-right: 12px } .nx-kpi-value { font-size: 21px } .nx-card { padding: 15px } .nx-table-wrap { margin: 0 -15px -15px } .nx-table-wrap.flush { margin-top: -15px } .nx-spark { width: 64px } .nx-chipico { width: 34px; height: 34px } }
 @media print {
   .nx-side, .nx-top, .nx-noprint, .nx-toasts { display: none !important }
-  .nx-shell { display: block } body { background: #fff } .nx-page { padding: 0; max-width: none } .nx-doc { border: 0; padding: 0 }
+  .nx-shell { display: block } body, .nx-main { background: #fff } .nx-page { padding: 0; max-width: none } .nx-doc { border: 0; padding: 0; box-shadow: none }
 }
-@media (max-width: 520px) { .nx-table th, .nx-table td { padding-left: 10px; padding-right: 10px } .nx-kpi-value { font-size: 20px } .nx-card { padding: 14px } }
 </style>
 
 
@@ -261,6 +387,7 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
         if (!db || db.version !== o.version || stale) seedNow(); else ctx.db = db;
       },
       close: function () { ctx = null; },
+      peekSettings: function (product, tenantId) { var db = adapter.load('nx:' + product + ':' + tenantId + ':db'); return db && db.data && db.data.settings || null; },
       isOpen: function () { return !!ctx; },
       tenantId: function () { return ctx && ctx.tenantId; },
       reset: function () { seedNow(); },
@@ -299,57 +426,152 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
 })();
 </script>
 <script>
-/* Noveraxis UI — componentes reutilizáveis: ícones, badges, modal, formulários, toasts, gráficos. */
+/* Noveraxis UI — componentes reutilizáveis: ícones, ilustração de viaturas, KPI, gráficos, modal, formulários, toasts. */
 (function () {
   'use strict';
   var NX = window.NX, U = NX.util, esc = U.esc;
   var UI = NX.ui = {};
 
   var ICONS = {
-    painel: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+    painel: '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
     carro: '<path d="M3 16v-3.2a2 2 0 0 1 1.1-1.8L6 10l1.6-3.6A2.4 2.4 0 0 1 9.8 5h4.4a2.4 2.4 0 0 1 2.2 1.4L18 10l1.9 1a2 2 0 0 1 1.1 1.8V16"/><path d="M3 16h18M6 10h12"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>',
     leads: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
     vendas: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
     clientes: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
     definicoes: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
-    mais: '<path d="M12 5v14M5 12h14"/>',
-    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    mais: '<path d="M12 5v14M5 12h14"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     sair: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
     alerta: '<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17v.5"/>',
     imprimir: '<path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><rect x="7" y="14" width="10" height="7"/>',
-    voltar: '<path d="M15 5l-7 7 7 7"/>',
-    fechar: '<path d="M6 6l12 12M18 6 6 18"/>',
+    voltar: '<path d="M15 5l-7 7 7 7"/>', seta: '<path d="M5 12h14M13 6l6 6-6 6"/>', fechar: '<path d="M6 6l12 12M18 6 6 18"/>',
     relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    editar: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
-    lixo: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
+    editar: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', lixo: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    procurar: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
+    lua: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+    sino: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+    paleta: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2 0-1.5-1-2-1-3s1-2 2.500-2H18a3 3 0 0 0 3-3c0-4.500-4-8-9-8z"/><circle cx="7.5" cy="12" r="1"/><circle cx="9.500" cy="7.500" r="1"/><circle cx="14.500" cy="7" r="1"/>',
+    certo: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+    euro: '<path d="M18 6.500A7 7 0 1 0 18 17.500M4 10.500h9M4 13.500h9"/>',
+    tendencia: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    cofre: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 10h18M7 15h4"/>',
+    calendario: '<rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    velocimetro: '<path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/>',
+    combustivel: '<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M5 11h10"/><path d="M15 8l3 3v6a1.500 1.500 0 0 0 3 0V9l-3-3"/>',
+    caixa: '<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',
+    gota: '<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',
+    raio: '<path d="M13 2 5 13.500h6L10 22l9-12.500h-6.500z"/>',
+    etiqueta: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>',
+    telefone: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    grelha: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    lista: '<path d="M8 6h13M8 12h13M8 18h13M3.500 6h.500M3.500 12h.500M3.500 18h.500"/>',
+    escudo: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    calculadora: '<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8 7h8M8 12h.500M12 12h.500M16 12h.500M8 16h.500M12 16h.500M16 16h.500"/>'
   };
   UI.icon = function (n) { return '<svg class="nx-ico" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; };
   UI.badge = function (text, tone) { return '<span class="nx-badge ' + (tone || '') + '">' + esc(text) + '</span>'; };
-  UI.kpi = function (label, value, sub) { return '<div class="nx-card nx-kpi"><span class="nx-kpi-label">' + esc(label) + '</span><span class="nx-kpi-value">' + value + '</span><span class="nx-kpi-sub">' + (sub || '&nbsp;') + '</span></div>'; };
+  UI.tag = function (icon, text) { return '<span class="nx-tag">' + (icon ? UI.icon(icon) : '') + esc(text) + '</span>'; };
   UI.empty = function (text) { return '<div class="nx-empty">' + esc(text) + '</div>'; };
+  var AV = ['#3B6FD4', '#0E8F7A', '#B4562B', '#7A55C7', '#C23E6B', '#4E6A8A', '#2D7F3E'];
+  UI.avatar = function (name, size) { var h = 0, s = String(name || '?'); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return '<span class="nx-avatar ' + (size || '') + '" style="--av:' + AV[h % AV.length] + '">' + esc(U.initials(s)) + '</span>'; };
 
-  /* Miniatura de viatura (ilustração genérica; em produção, fotografias reais) */
-  var TINTS = { Branco: '#E8ECF1', Preto: '#2B323D', Cinzento: '#8A94A3', Prata: '#C3CAD4', Azul: '#2F5F9E', Vermelho: '#B5342B', Verde: '#3F6E57' };
-  UI.carThumb = function (cor, lg) {
-    var c = TINTS[cor] || '#8A94A3';
-    return '<span class="nx-thumb' + (lg ? ' lg' : '') + '"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M6 36c0-7 3-9 12-11l12-12c3-3 6-4 11-4h24c6 0 9 1 13 5l11 10c12 1 19 3 22 7 2 3 2 6 1 8H6z" fill="' + c + '" stroke="#55606F" stroke-width="1.2"/><path d="M35 23l9-9h17v9zM66 14h12c3 0 5 1 7 3l6 6H66z" fill="#F7F9FB" fill-opacity=".85" stroke="#55606F" stroke-width="1"/><circle cx="30" cy="39" r="8" fill="#1B222C"/><circle cx="30" cy="39" r="3.4" fill="#C9D0DA"/><circle cx="92" cy="39" r="8" fill="#1B222C"/><circle cx="92" cy="39" r="3.4" fill="#C9D0DA"/></svg></span>';
+  /* ---------- Ilustração de viatura por carroçaria e cor (sem marcas; em produção: fotografias reais) ---------- */
+  var TINTS = { Branco: '#F1F3F6', Preto: '#262B33', Cinzento: '#7D8794', Prata: '#C5CBD4', Azul: '#2C5EA8', Vermelho: '#B8322A', Verde: '#3E6B57' };
+  var SHAPES = {
+    hatch: { top: 'M24 112C20 112 18 108 18 102L18 84C18 76 20 70 26 66L58 40C66 33 76 30 88 30L172 30C184 30 194 33 204 40L238 63C262 65 284 70 296 78C302 82 304 88 304 96L304 104C304 109 301 112 296 112', glass: 'M64 62L84 41C88 37 92 36 97 36L170 36C180 36 188 38 196 43L224 62Z', pillars: [142], roof: 36, belt: 63, rear: 18, r: 20 },
+    suv: { top: 'M22 112C18 112 16 108 16 102L16 74C16 66 18 60 23 55L44 31C50 24 60 21 72 21L178 21C190 21 200 24 210 32L242 58C266 60 288 66 298 75C304 80 306 86 306 94L306 104C306 109 303 112 298 112', glass: 'M50 56L66 33C69 29 74 27 80 27L176 27C186 27 194 29 202 35L230 56Z', pillars: [98, 148], roof: 27, belt: 57, rear: 16, r: 22, rails: true },
+    sedan: { top: 'M20 112C16 112 14 108 14 102L14 84C14 76 17 70 24 68L62 64L92 40C99 34 108 32 118 32L178 32C190 32 200 35 210 42L240 64C264 66 286 71 298 79C304 83 306 89 306 96L306 104C306 109 303 112 298 112', glass: 'M72 63L98 43C102 39 107 38 113 38L176 38C186 38 194 40 202 45L226 63Z', pillars: [150], roof: 38, belt: 64, rear: 14, r: 20 },
+    carrinha: { top: 'M22 112C18 112 16 108 16 102L16 80C16 72 18 66 22 62L40 38C45 32 54 30 64 30L176 30C188 30 198 33 208 40L240 63C264 65 286 70 298 78C304 82 306 88 306 96L306 104C306 109 303 112 298 112', glass: 'M46 62L58 41C60 37 64 36 70 36L174 36C184 36 192 38 200 43L226 62Z', pillars: [104, 152], roof: 36, belt: 63, rear: 16, r: 20, rails: true }
+  };
+  function shade(hex, t) { var n = parseInt(hex.slice(1), 16), to = t > 0 ? 255 : 0, a = Math.abs(t); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(function (c) { return Math.round(c + (to - c) * a).toString(16).padStart(2, '0'); }).join(''); }
+  var uid = 0;
+  UI.carSvg = function (tipo, cor) {
+    var s = SHAPES[tipo] || SHAPES.hatch, c = TINTS[cor] || (/^#/.test(cor || '') ? cor : '#7D8794'), id = 'c' + (++uid), fx = 246, rx = 80, cy = 104, ar = s.r + 5, dx = Math.sqrt(ar * ar - 64).toFixed(1);
+    var body = s.top + 'L' + (fx + +dx) + ' 112A' + ar + ' ' + ar + ' 0 1 0 ' + (fx - dx) + ' 112L' + (rx + +dx) + ' 112A' + ar + ' ' + ar + ' 0 1 0 ' + (rx - dx) + ' 112Z';
+    function wheel(x) { var sp = ''; for (var i = 0; i < 5; i++) { var a = (i * 72 - 90) * Math.PI / 180; sp += '<line x1="' + x + '" y1="' + cy + '" x2="' + (x + Math.cos(a) * (s.r - 8)).toFixed(1) + '" y2="' + (cy + Math.sin(a) * (s.r - 8)).toFixed(1) + '" stroke="#5B6573" stroke-width="3" stroke-linecap="round"/>'; }
+      return '<circle cx="' + x + '" cy="' + cy + '" r="' + s.r + '" fill="#12161D"/><circle cx="' + x + '" cy="' + cy + '" r="' + (s.r - 6) + '" fill="url(#' + id + 'r)" stroke="#2A313B" stroke-width="1"/>' + sp + '<circle cx="' + x + '" cy="' + cy + '" r="3.2" fill="#2A313B"/>'; }
+    var doors = s.pillars.map(function (x) { return '<rect x="' + (x - 1.7) + '" y="' + (s.roof + 0.5) + '" width="3.4" height="' + (s.belt - s.roof - 0.5) + '" fill="#1E252F"/><path d="M' + x + ' ' + s.belt + 'V107" stroke="#000" stroke-opacity=".26" stroke-width="1" fill="none"/><rect x="' + (x + 7) + '" y="' + (s.belt + 8) + '" width="13" height="2.6" rx="1.3" fill="#000" fill-opacity=".3"/>'; }).join('');
+    function arch(x) { return '<path d="M' + (x + +dx) + ' 112A' + ar + ' ' + ar + ' 0 1 0 ' + (x - dx) + ' 112" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="2.4"/>'; }
+    return '<svg viewBox="0 0 320 136" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + shade(c, .3) + '"/><stop offset=".5" stop-color="' + c + '"/><stop offset="1" stop-color="' + shade(c, -.32) + '"/></linearGradient>' +
+      '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F0FA"/><stop offset="1" stop-color="#7E99B2"/></linearGradient>' +
+      '<linearGradient id="' + id + 'r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset="1" stop-color="#8E98A6"/></linearGradient>' +
+      '<radialGradient id="' + id + 's" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
+      '<ellipse cx="162" cy="125" rx="150" ry="9" fill="url(#' + id + 's)"/>' +
+      (s.rails ? '<path d="M' + (s.rear + 56) + ' ' + (s.roof - 8.5) + 'H182" stroke="#1E252F" stroke-width="2" stroke-linecap="round" fill="none"/>' : '') +
+      '<path d="' + body + '" fill="url(#' + id + 'b)" stroke="' + shade(c, -.5) + '" stroke-width="1"/>' +
+      '<path d="' + s.glass + '" fill="url(#' + id + 'g)" stroke="#1B222C" stroke-opacity=".45" stroke-width="1"/>' + doors +
+      '<path d="M' + (s.rear + 14) + ' ' + (s.belt + 6) + 'C120 ' + (s.belt + 3) + ' 220 ' + (s.belt + 3) + ' 288 ' + (s.belt + 14) + '" stroke="#fff" stroke-opacity=".38" stroke-width="1.6" fill="none"/>' +
+      '<path d="M214 ' + s.belt + 'C217 78 217 96 214 107" stroke="#000" stroke-opacity=".28" stroke-width="1" fill="none"/>' +
+      '<ellipse cx="219" cy="' + (s.belt - 2) + '" rx="6.500" ry="4" fill="' + shade(c, -.4) + '"/>' +
+      '<rect x="' + (rx + +dx) + '" y="105" width="' + (fx - rx - 2 * dx) + '" height="7" fill="#000" fill-opacity=".24"/>' +
+      '<path d="M280 ' + (s.belt + 13) + 'Q295 ' + (s.belt + 14) + ' 303 ' + (s.belt + 21) + 'L303 ' + (s.belt + 25) + 'Q291 ' + (s.belt + 25) + ' 279 ' + (s.belt + 20) + 'Z" fill="#FFF6D6" stroke="#000" stroke-opacity=".3" stroke-width=".8"/>' +
+      '<rect x="' + s.rear + '" y="' + (s.belt + 16) + '" width="7" height="11" rx="2.500" fill="#E2382E"/>' +
+      '<rect x="290" y="99" width="15" height="6" rx="2.5" fill="#000" fill-opacity=".3"/><rect x="' + (s.rear - 1) + '" y="99" width="12" height="6" rx="2.5" fill="#000" fill-opacity=".3"/>' + arch(rx) + arch(fx) + wheel(rx) + wheel(fx) + '</svg>';
+  };
+  UI.carStage = function (v, cls, extra) { return '<div class="nx-stage ' + (cls || '') + (v.foto ? ' has-foto' : '') + '">' + (extra || '') + (v.foto ? '<img src="' + esc(v.foto) + '" alt="">' : UI.carSvg(v.tipo, v.cor)) + '</div>'; };
+  /* Reduz uma fotografia no browser (máx. 960 px, JPEG) para caber no armazenamento local da demo */
+  UI.readPhoto = function (file, cb) { var rd = new FileReader(); rd.onload = function () { var im = new Image(); im.onload = function () { var k = Math.min(1, 960 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); cb(cv.toDataURL('image/jpeg', 0.82)); }; im.src = rd.result; }; rd.readAsDataURL(file); };
+
+  /* ---------- KPI, sparkline ---------- */
+  UI.spark = function (vals) {
+    if (!vals || vals.length < 2) return '';
+    var W = 92, H = 30, max = Math.max.apply(null, vals), min = Math.min.apply(null, vals), sp = max - min || 1;
+    var pts = vals.map(function (v, i) { return [(4 + i * (W - 8) / (vals.length - 1)).toFixed(1), (H - 5 - (v - min) / sp * (H - 10)).toFixed(1)]; });
+    var d = 'M' + pts.map(function (p) { return p.join(' '); }).join('L'), last = pts[pts.length - 1];
+    return '<svg class="nx-spark" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path class="a" d="' + d + 'L' + last[0] + ' ' + H + 'L4 ' + H + 'Z"/><path class="l" d="' + d + '"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.2"/></svg>';
+  };
+  /* o: {icon, tone, label, value (texto), count (número a animar), fmt ('eur'|'num'), suffix, sub (html), trend:{dir,text}, spark:[...]} */
+  UI.kpi = function (o) {
+    return '<div class="nx-card nx-kpi"><div class="nx-kpi-top"><span class="nx-chipico ' + (o.tone || '') + '">' + UI.icon(o.icon) + '</span>' + (o.trend ? '<span class="nx-trend ' + o.trend.dir + '">' + esc(o.trend.text) + '</span>' : '') + '</div>' +
+      '<span class="nx-kpi-label">' + esc(o.label) + '</span><span class="nx-kpi-value"' + (o.count != null ? ' data-count="' + o.count + '" data-fmt="' + (o.fmt || 'num') + '" data-suffix="' + esc(o.suffix || '') + '"' : '') + '>' + esc(o.value) + '</span>' +
+      '<div class="nx-kpi-foot"><span class="nx-kpi-sub">' + (o.sub || '') + '</span>' + UI.spark(o.spark) + '</div></div>';
+  };
+  UI.countUp = function (rootEl) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    Array.prototype.forEach.call(rootEl.querySelectorAll('[data-count]'), function (el) {
+      var to = +el.dataset.count, fmt = el.dataset.fmt === 'eur' ? U.eur : U.num, suf = el.dataset.suffix || '', t0 = performance.now();
+      (function tick(t) { var k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e) + suf; if (k < 1) requestAnimationFrame(tick); })(t0);
+    });
   };
 
-  /* Toast */
+  /* ---------- Gráficos ---------- */
+  UI.barChart = function (data, fmt) { // série única: [{label, value, tip}]
+    var W = 680, H = 250, L = 56, R = 8, T = 26, B = 30, max = Math.max.apply(null, data.map(function (d) { return d.value; }).concat([1]));
+    var pow = Math.pow(10, Math.floor(Math.log10(max))), nice = [1, 2, 2.5, 5, 10].map(function (m) { return m * pow; }).find(function (n) { return n >= max; });
+    var ph = H - T - B, pw = W - L - R, step = pw / data.length, bw = Math.min(52, step * .5), id = 'g' + (++uid);
+    var s = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--brand-lift)"/><stop offset="1" style="stop-color:var(--brand)"/></linearGradient><linearGradient id="' + id + 'd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--brand);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--brand);stop-opacity:.24"/></linearGradient></defs>';
+    for (var i = 0; i <= 4; i++) { var y = T + ph - ph * i / 4; s += '<line class="grid' + (i ? '' : ' base') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(nice * i / 4) + '</text>'; }
+    data.forEach(function (d, i) {
+      var h = Math.max(d.value > 0 ? 3 : 0, ph * d.value / nice), x = L + step * i + (step - bw) / 2, y = T + ph - h, r = Math.min(7, h), last = i === data.length - 1;
+      s += '<g class="b" data-tip="' + esc(d.tip || (d.label + ': ' + fmt(d.value))) + '"><rect class="hit" x="' + (L + step * i + 4) + '" y="' + T + '" width="' + (step - 8) + '" height="' + ph + '" rx="8"/>' +
+        '<path class="bar" style="animation-delay:' + (i * 50) + 'ms" fill="url(#' + id + (last ? '' : 'd') + ')" d="M' + x + ' ' + (y + h) + 'V' + (y + r) + 'q0-' + r + ' ' + r + '-' + r + 'h' + (bw - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + (y + h) + 'z"/>' +
+        '<text class="v" x="' + (x + bw / 2) + '" y="' + (y - 8) + '" text-anchor="middle">' + fmt(d.value) + '</text><text x="' + (x + bw / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + esc(d.label) + '</text></g>';
+    });
+    return '<svg class="nx-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + s + '</svg>';
+  };
+  UI.donut = function (segs, big, sub) { // segs: [{label, value, color(css)}]
+    var total = U.sum(segs, function (x) { return x.value; }) || 1, R = 62, C = 2 * Math.PI * R, off = 0, arcs = '';
+    segs.forEach(function (x) { if (!x.value) return; var len = x.value / total * C, gap = segs.length > 1 ? 4 : 0;
+      arcs += '<circle cx="84" cy="84" r="' + R + '" fill="none" stroke="' + x.color + '" stroke-width="20" stroke-dasharray="' + Math.max(0, len - gap).toFixed(2) + ' ' + (C - len + gap).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 84 84)" data-tip="' + esc(x.label + ': ' + x.value) + '"/>'; off += len; });
+    return '<div class="nx-donut"><svg viewBox="0 0 168 168" role="img"><circle cx="84" cy="84" r="' + R + '" fill="none" stroke="var(--surface-2)" stroke-width="20"/>' + arcs + '<text class="big" x="84" y="88" text-anchor="middle">' + esc(big) + '</text><text class="sub" x="84" y="107" text-anchor="middle">' + esc(sub) + '</text></svg>' +
+      '<div class="nx-donut-legend">' + segs.map(function (x) { return '<div><i style="background:' + x.color + '"></i><span>' + esc(x.label) + '</span><b>' + x.value + '</b></div>'; }).join('') + '</div></div>';
+  };
+  UI.progress = function (pct, color) { return '<div class="nx-track"><div class="nx-fill" style="width:' + Math.max(0, Math.min(100, pct)) + '%' + (color ? ';background:' + color : '') + '"></div></div>'; };
+
+  /* ---------- Toast, modal, formulários ---------- */
   UI.toast = function (msg) {
     var box = document.querySelector('.nx-toasts');
     if (!box) { box = document.createElement('div'); box.className = 'nx-toasts'; box.setAttribute('role', 'status'); document.body.appendChild(box); }
-    var t = document.createElement('div'); t.className = 'nx-toast'; t.textContent = msg; box.appendChild(t);
+    var t = document.createElement('div'); t.className = 'nx-toast'; t.innerHTML = UI.icon('certo') + '<span>' + esc(msg) + '</span>'; box.appendChild(t);
     setTimeout(function () { t.remove(); }, 3200);
   };
-
-  /* Modal genérico. opts: {title, body(html), actions:[{label, kind, onClick(modalEl) -> false para manter aberto}]} */
-  UI.modal = function (opts) {
+  UI.modal = function (opts) { // {title, body(html), actions:[{label, kind, onClick(modalEl) -> false mantém aberto}]}
     var ov = document.createElement('div'); ov.className = 'nx-overlay';
     ov.innerHTML = '<div class="nx-modal" role="dialog" aria-modal="true" aria-label="' + esc(opts.title) + '"><div class="nx-modal-head"><h2>' + esc(opts.title) + '</h2><button class="nx-btn is-ghost" data-close aria-label="Fechar">' + UI.icon('fechar') + '</button></div><div class="nx-modal-body">' + opts.body + '</div><div class="nx-modal-foot"></div></div>';
     var foot = ov.querySelector('.nx-modal-foot');
-    function close() { ov.remove(); document.removeEventListener('keydown', onKey); }
+    function close() { ov.remove(); document.removeEventListener('keydown', onKey); if (opts.onClose) opts.onClose(); }
     function onKey(e) { if (e.key === 'Escape') close(); }
     (opts.actions || []).forEach(function (a) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nx-btn ' + (a.kind ? 'is-' + a.kind : ''); b.textContent = a.label;
@@ -359,15 +581,13 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
     ov.addEventListener('mousedown', function (e) { if (e.target === ov || e.target.closest('[data-close]')) close(); });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(ov);
-    var first = ov.querySelector('input, select, textarea'); if (first) first.focus();
+    var first = ov.querySelector('input:not([type=color]):not([type=file]), select, textarea'); if (first) first.focus();
     return { el: ov, close: close };
   };
   UI.confirm = function (title, text, okLabel, onOk, danger) {
     UI.modal({ title: title, body: '<p>' + esc(text) + '</p>', actions: [{ label: 'Cancelar' }, { label: okLabel, kind: danger ? 'danger' : 'primary', onClick: onOk }] });
   };
-
-  /* Formulários declarativos. fields: [{name, label, type, options, required, half, hint, min, step, placeholder}] */
-  UI.fieldsHtml = function (fields, values) {
+  UI.fieldsHtml = function (fields, values) { // fields: [{name, label, type, options, required, half, hint, min, step, placeholder}]
     values = values || {};
     return '<form class="nx-form" novalidate>' + fields.map(function (f) {
       var v = values[f.name] == null ? (f.value == null ? '' : f.value) : values[f.name], id = 'f-' + f.name, req = f.required ? ' required' : '', ctl;
@@ -380,37 +600,17 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   };
   UI.readForm = function (form, fields) {
     var out = {};
-    fields.forEach(function (f) {
-      var el = form.elements[f.name]; if (!el) return;
-      out[f.name] = f.type === 'checkbox' ? el.checked : f.type === 'number' ? (el.value === '' ? null : Number(el.value)) : el.value.trim();
-    });
+    fields.forEach(function (f) { var el = form.elements[f.name]; if (!el) return; out[f.name] = f.type === 'checkbox' ? el.checked : f.type === 'number' ? (el.value === '' ? null : Number(el.value)) : el.value.trim(); });
     return out;
   };
   UI.formModal = function (opts) { // {title, fields, values, submitLabel, onSubmit(values), intro}
     return UI.modal({
-      title: opts.title, body: (opts.intro ? '<p class="nx-muted nx-small" style="margin-bottom:12px">' + esc(opts.intro) + '</p>' : '') + UI.fieldsHtml(opts.fields, opts.values),
-      actions: [{ label: 'Cancelar' }, {
-        label: opts.submitLabel || 'Guardar', kind: 'primary', onClick: function (ov) {
-          var form = ov.querySelector('form'); if (!form.checkValidity()) { form.reportValidity(); return false; }
-          return opts.onSubmit(UI.readForm(form, opts.fields));
-        }
-      }]
+      title: opts.title, body: (opts.intro ? '<p class="nx-note" style="margin-bottom:14px">' + esc(opts.intro) + '</p>' : '') + UI.fieldsHtml(opts.fields, opts.values),
+      actions: [{ label: 'Cancelar' }, { label: opts.submitLabel || 'Guardar', kind: 'primary', onClick: function (ov) {
+        var form = ov.querySelector('form'); if (!form.checkValidity()) { form.reportValidity(); return false; }
+        return opts.onSubmit(UI.readForm(form, opts.fields));
+      } }]
     });
-  };
-
-  /* Gráfico de barras (série única). data: [{label, value, tip}] */
-  UI.barChart = function (data, fmt) {
-    var W = 640, H = 230, L = 58, R = 10, T = 22, B = 28, max = Math.max.apply(null, data.map(function (d) { return d.value; }).concat([1]));
-    var pow = Math.pow(10, Math.floor(Math.log10(max))), nice = [1, 2, 2.5, 5, 10].map(function (m) { return m * pow; }).find(function (n) { return n >= max; });
-    var ph = H - T - B, pw = W - L - R, step = pw / data.length, bw = Math.min(46, step * .55), s = '';
-    for (var i = 0; i <= 4; i++) { var y = T + ph - ph * i / 4; s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(nice * i / 4) + '</text>'; }
-    data.forEach(function (d, i) {
-      var h = Math.max(d.value > 0 ? 2 : 0, ph * d.value / nice), x = L + step * i + (step - bw) / 2, y = T + ph - h, r = Math.min(4, h);
-      s += '<g class="b" data-tip="' + esc(d.tip || (d.label + ': ' + fmt(d.value))) + '"><rect class="hit" x="' + (L + step * i) + '" y="' + T + '" width="' + step + '" height="' + ph + '"/>' +
-        '<path class="bar' + (i === data.length - 1 ? '' : ' dim') + '" d="M' + x + ' ' + (y + h) + 'V' + (y + r) + 'q0-' + r + ' ' + r + '-' + r + 'h' + (bw - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + (y + h) + 'z"/>' +
-        '<text class="v" x="' + (x + bw / 2) + '" y="' + (y - 6) + '" text-anchor="middle">' + fmt(d.value) + '</text><text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(d.label) + '</text></g>';
-    });
-    return '<svg class="nx-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + s + '</svg>';
   };
 
   /* Tooltip global para qualquer elemento com data-tip */
@@ -427,7 +627,7 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
 })();
 </script>
 <script>
-/* Noveraxis App — shell comum: login, navegação, encaminhamento por hash, marca do cliente.
+/* Noveraxis App — shell comum: entrada, navegação, pesquisa, notificações, tema e marca do cliente.
    Cada produto chama NX.app.start(config) com as suas rotas. */
 (function () {
   'use strict';
@@ -435,45 +635,78 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   var cfg, rootEl, current = null;
   var App = NX.app = {};
   App.embedded = !!window.NX_EMBED; // true quando publicado em visualizador que bloqueia impressão/descargas
+  App.SWATCHES = ['#0B6E8F', '#1D4ED8', '#B4431A', '#16794C', '#8B1E3F', '#6D3FC4', '#C28A00', '#1B2333'];
 
   /* Marca: aplica cor e calcula cor de texto legível sobre ela */
   App.applyBrand = function (cor) {
     var c = /^#[0-9a-f]{6}$/i.test(cor || '') ? cor : '#0B6E8F';
     var r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
-    var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     document.documentElement.style.setProperty('--brand', c);
-    document.documentElement.style.setProperty('--brand-fg', lum > 0.62 ? '#111A27' : '#FFFFFF');
+    document.documentElement.style.setProperty('--brand-fg', (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.66 ? '#0E1626' : '#FFFFFF');
   };
   App.logoHtml = function (s) { return '<span class="nx-logo">' + (s.logo ? '<img src="' + esc(s.logo) + '" alt="">' : esc(U.initials(s.nome))) + '</span>'; };
+  App.isDark = function () { var t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); };
+  function setTheme(t) { document.documentElement.setAttribute('data-theme', t); NX.store.global.set('tema', t); }
 
   function parseHash() { var h = location.hash.replace(/^#/, ''), i = h.indexOf('-'); return i < 0 ? { name: h, id: null } : { name: h.slice(0, i), id: h.slice(i + 1) }; }
   App.go = function (hash) { if (location.hash === '#' + hash) App.refresh(); else location.hash = hash; };
   App.refresh = function () { render(true); };
 
-  /* ---------- Login (demonstração) ---------- */
+  function swatchesHtml(cor) { return '<div class="nx-swatches">' + App.SWATCHES.map(function (c) { return '<button type="button" data-cor="' + c + '" style="background:' + c + '" aria-label="Cor ' + c + '" aria-pressed="' + (c.toLowerCase() === String(cor).toLowerCase()) + '"></button>'; }).join('') + '<input type="color" data-corlivre value="' + esc(cor) + '" aria-label="Outra cor"></div>'; }
+  function bindSwatches(el, onPick) {
+    el.addEventListener('click', function (e) { var b = e.target.closest('[data-cor]'); if (!b) return; Array.prototype.forEach.call(el.querySelectorAll('[data-cor]'), function (x) { x.setAttribute('aria-pressed', x === b); }); el.querySelector('[data-corlivre]').value = b.dataset.cor; onPick(b.dataset.cor); });
+    el.querySelector('[data-corlivre]').addEventListener('input', function (e) { Array.prototype.forEach.call(el.querySelectorAll('[data-cor]'), function (x) { x.setAttribute('aria-pressed', 'false'); }); onPick(e.target.value); });
+  }
+
+  /* ---------- Personalização rápida (nome, cor, logótipo do cliente) ---------- */
+  App.personalizar = function () {
+    var s = NX.store.settings(), draft = { nome: s.nome, cor: s.cor, logo: s.logo }, saved = false;
+    var m = UI.modal({ title: 'Personalizar para o cliente', onClose: function () { if (!saved) App.applyBrand(s.cor); },
+      body: '<p class="nx-muted" style="margin-bottom:14px">Escreva o nome da empresa do cliente e escolha a cor da marca. Tudo muda de imediato: menu, documentos e ecrã de entrada.</p>' +
+        '<div class="nx-form"><div class="nx-field"><label for="pz-nome">Nome da empresa</label><input class="nx-input" id="pz-nome" value="' + esc(s.nome) + '" maxlength="60" style="font-weight:600;font-size:15px"></div>' +
+        '<div class="nx-field"><label>Cor da marca</label>' + swatchesHtml(s.cor) + '</div>' +
+        '<div class="nx-field"><label for="pz-logo">Logótipo (opcional — PNG, JPG ou SVG até 300 KB)</label><input type="file" id="pz-logo" accept="image/png,image/jpeg,image/svg+xml" class="nx-input"><span class="hint">Sem logótipo, são usadas as iniciais do nome.</span></div></div>',
+      actions: [{ label: 'Cancelar' }, { label: 'Aplicar', kind: 'primary', onClick: function (ov) {
+        var nome = ov.querySelector('#pz-nome').value.trim(); if (!nome) { ov.querySelector('#pz-nome').focus(); return false; }
+        saved = true; NX.store.settings({ nome: nome, cor: draft.cor, logo: draft.logo }); App.applyBrand(draft.cor); UI.toast('Agora é o software de ' + nome); App.refresh();
+      } }] });
+    bindSwatches(m.el, function (c) { draft.cor = c; App.applyBrand(c); });
+    m.el.querySelector('#pz-logo').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; if (f.size > 300 * 1024) { UI.toast('Ficheiro acima de 300 KB. Escolha uma imagem mais leve.'); e.target.value = ''; return; } var rd = new FileReader(); rd.onload = function () { draft.logo = rd.result; }; rd.readAsDataURL(f); });
+  };
+
+  /* ---------- Entrada ---------- */
   function renderLogin() {
-    var sel = { tenant: cfg.tenants[0].id, user: cfg.tenants[0].users[0].id };
-    App.applyBrand(cfg.tenants[0].branding.cor);
+    var sel = {};
+    function pickTenant(id) { var t = cfg.tenants.find(function (x) { return x.id === id; }), saved = NX.store.peekSettings(cfg.product, id) || t.branding; sel = { tenant: id, user: t.users[0].id, nome: saved.nome, cor: saved.cor, base: saved }; App.applyBrand(sel.cor); }
+    pickTenant(cfg.tenants[0].id);
     function paint() {
       var t = cfg.tenants.find(function (x) { return x.id === sel.tenant; });
-      rootEl.innerHTML = '<div class="nx-login"><div class="nx-login-card">' +
-        '<div><span class="nx-demo-pill">Demonstração</span><h1 style="margin-top:10px">' + esc(cfg.nome) + '</h1><p class="nx-muted">' + esc(cfg.descricao) + '</p></div>' +
-        '<div><h3 style="margin-bottom:8px">Empresa</h3><div class="nx-pick">' + cfg.tenants.map(function (x) {
-          return '<button type="button" data-tenant="' + x.id + '" style="--pick:' + x.branding.cor + '" aria-pressed="' + (x.id === sel.tenant) + '"><span class="nx-logo" style="background:' + x.branding.cor + ';color:#fff">' + esc(U.initials(x.branding.nome)) + '</span><span><b>' + esc(x.branding.nome) + '</b><span class="nx-muted nx-small">' + esc(x.branding.localidade) + '</span></span></button>';
-        }).join('') + '</div></div>' +
+      rootEl.innerHTML = '<div class="nx-login"><section class="nx-login-hero"><div><div class="nx-row" style="gap:12px;margin-bottom:clamp(20px,5vw,56px)"><span class="nx-logo" id="lg-logo">' + esc(U.initials(sel.nome)) + '</span><span style="font:600 13px var(--font-display);letter-spacing:.04em;opacity:.85">' + esc(cfg.nome) + '</span></div>' +
+        '<h1 id="lg-nome">' + esc(sel.nome) + '</h1><p>' + esc(cfg.descricao) + '</p></div>' +
+        '<div class="nx-login-art">' + UI.carSvg('suv', '#D9DEE6') + '</div>' +
+        '<div class="nx-login-feats">' + cfg.destaques.map(function (d) { return '<span>' + UI.icon(d[0]) + esc(d[1]) + '</span>'; }).join('') + '</div></section>' +
+        '<section class="nx-login-side"><div class="nx-login-card"><div><h2>Bem-vindo</h2><p class="nx-muted">Escolha o perfil para entrar.</p></div>' +
+        '<div class="nx-custom"><div class="nx-field"><label for="lg-input">Nome da empresa do cliente</label><input class="nx-input" id="lg-input" value="' + esc(sel.nome) + '" maxlength="60" placeholder="Ex.: Stand do cliente" autocomplete="off"></div><div class="nx-field"><label>Cor da marca</label>' + swatchesHtml(sel.cor) + '</div></div>' +
         '<div><h3 style="margin-bottom:8px">Perfil de acesso</h3><div class="nx-pick">' + t.users.map(function (u) {
-          return '<button type="button" data-user="' + u.id + '" aria-pressed="' + (u.id === sel.user) + '"><span class="nx-avatar" style="background:var(--surface-2);color:var(--fg)">' + esc(U.initials(u.nome)) + '</span><span><b>' + esc(u.nome) + '</b><span class="nx-muted nx-small">' + (u.papel === 'admin' ? 'Administração — acesso total' : 'Vendas — sem custos nem margens') + '</span></span></button>';
+          return '<button type="button" data-user="' + u.id + '" aria-pressed="' + (u.id === sel.user) + '">' + UI.avatar(u.nome) + '<span><b>' + esc(u.nome) + '</b><span class="nx-muted nx-small">' + (u.papel === 'admin' ? 'Administração · acesso total' : 'Vendas · sem custos nem margens') + '</span></span></button>';
         }).join('') + '</div></div>' +
-        '<button class="nx-btn is-primary" id="nx-entrar" type="button">Entrar na demonstração</button>' +
-        '<p class="nx-note">Acesso simplificado para demonstração: empresas, pessoas e viaturas são fictícias. Em produção, cada utilizador entra com e-mail e palavra-passe e só vê os dados da sua empresa.</p>' +
-        '</div></div>';
+        '<button class="nx-btn is-primary" id="nx-entrar" type="button" style="padding:13px;font-size:15px">Entrar ' + UI.icon('seta') + '</button>' +
+        '<div class="nx-spread nx-small nx-muted"><span>Dados de exemplo:</span><div class="nx-seg">' + cfg.tenants.map(function (x) { return '<button type="button" data-tenant="' + x.id + '" aria-pressed="' + (x.id === sel.tenant) + '">' + esc(x.rotulo) + '</button>'; }).join('') + '</div></div>' +
+        '<p class="nx-small nx-muted">Demonstração com dados fictícios. Na versão do cliente, a entrada faz-se com e-mail e palavra-passe.</p></div></section></div>';
+      bindSwatches(rootEl.querySelector('.nx-custom'), function (c) { sel.cor = c; App.applyBrand(c); });
+      rootEl.querySelector('#lg-input').addEventListener('input', function (e) { sel.nome = e.target.value; var n = sel.nome.trim() || 'A sua empresa'; rootEl.querySelector('#lg-nome').textContent = n; rootEl.querySelector('#lg-logo').textContent = U.initials(n); });
     }
     paint();
     rootEl.onclick = function (e) {
       var bt = e.target.closest('[data-tenant]'), bu = e.target.closest('[data-user]');
-      if (bt) { sel.tenant = bt.dataset.tenant; var t = cfg.tenants.find(function (x) { return x.id === sel.tenant; }); sel.user = t.users[0].id; App.applyBrand(t.branding.cor); paint(); }
-      else if (bu) { sel.user = bu.dataset.user; paint(); }
-      else if (e.target.closest('#nx-entrar')) { NX.auth.login(sel.tenant, sel.user); rootEl.onclick = null; boot(); }
+      if (bt) { pickTenant(bt.dataset.tenant); paint(); }
+      else if (bu) { sel.user = bu.dataset.user; Array.prototype.forEach.call(rootEl.querySelectorAll('[data-user]'), function (x) { x.setAttribute('aria-pressed', x === bu); }); }
+      else if (e.target.closest('#nx-entrar')) {
+        NX.auth.login(sel.tenant, sel.user); rootEl.onclick = null; openStore();
+        var nome = sel.nome.trim() || sel.base.nome, s = NX.store.settings();
+        if (nome !== s.nome || sel.cor !== s.cor) { NX.store.settings({ nome: nome, cor: sel.cor }); App.applyBrand(sel.cor); }
+        location.hash = cfg.home; render();
+      }
     };
   }
 
@@ -483,45 +716,62 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
     NX.store.open({ product: cfg.product, tenantId: s.tenantId, version: cfg.dataVersion, seed: cfg.seed });
     App.applyBrand(NX.store.settings().cor);
   }
-  function shellHtml(route, title) {
-    var s = NX.store.settings(), u = NX.auth.user();
+  function dataLonga() { var s = new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function alertsHtml(list) { return list.length ? list.map(function (a) { return '<a class="nx-alert" href="#' + a.href + '"><span class="nx-chipico ' + a.tone + '">' + UI.icon(a.tone === 'info' ? 'relogio' : 'alerta') + '</span><span><b>' + esc(a.title) + '</b><span class="nx-muted nx-small">' + esc(a.text) + '</span></span></a>'; }).join('') : UI.empty('Sem alertas. Tudo em dia.'); }
+  App.alertsHtml = alertsHtml;
+  function shellHtml(route, title, sub) {
+    var s = NX.store.settings(), u = NX.auth.user(), alerts = cfg.alerts ? cfg.alerts() : [], grupo = null;
     var nav = cfg.nav.filter(function (n) { return !n.perm || NX.auth.can(n.perm); }).map(function (n) {
-      var count = n.count ? n.count() : 0;
-      return '<a href="#' + n.route + '"' + (n.match.indexOf(route) >= 0 ? ' aria-current="page"' : '') + '>' + UI.icon(n.icon) + '<span>' + esc(n.label) + '</span>' + (count ? '<span class="nx-count">' + count + '</span>' : '') + '</a>';
+      var count = n.count ? n.count() : 0, head = n.grupo !== grupo ? '<div class="nx-nav-label">' + esc(grupo = n.grupo) + '</div>' : '';
+      return head + '<a href="#' + n.route + '"' + (n.match.indexOf(route) >= 0 ? ' aria-current="page"' : '') + '>' + UI.icon(n.icon) + '<span>' + esc(n.label) + '</span>' + (count ? '<span class="nx-count">' + count + '</span>' : '') + '</a>';
     }).join('');
     return '<div class="nx-shell"><aside class="nx-side"><div class="nx-brand">' + App.logoHtml(s) + '<div><div class="nx-brand-name">' + esc(s.nome) + '</div><div class="nx-brand-sub">' + esc(cfg.nomeCurto) + '</div></div></div>' +
       '<nav class="nx-nav" aria-label="Principal">' + nav + '</nav>' +
-      '<div class="nx-side-foot"><div class="nx-user"><span class="nx-avatar">' + esc(U.initials(u.nome)) + '</span><span><b>' + esc(u.nome) + '</b>' + (u.papel === 'admin' ? 'Administração' : 'Vendas') + '</span></div>' +
-      '<button type="button" data-shell="sair">' + UI.icon('sair') + 'Terminar sessão</button><div class="nx-powered">' + esc(cfg.nome) + ' · Noveraxis Tech</div></div></aside>' +
-      '<div class="nx-main"><header class="nx-top"><button class="nx-btn is-ghost nx-menu-btn" type="button" data-shell="menu" aria-label="Abrir menu">' + UI.icon('menu') + '</button><h1>' + esc(title) + '</h1><a class="nx-demo-pill" href="#demo" data-tip="Dados fictícios. Clique para ver o que é demonstração e o que está pronto para produção.">Demonstração</a></header>' +
+      '<div class="nx-side-foot"><div class="nx-side-card"><b>Versão de demonstração</b><span>Dados fictícios, guardados neste navegador.</span><a href="#demo">O que está incluído</a></div>' +
+      '<div class="nx-user">' + UI.avatar(u.nome) + '<span><b>' + esc(u.nome) + '</b>' + (u.papel === 'admin' ? 'Administração' : 'Vendas') + '</span><button type="button" data-shell="sair" aria-label="Terminar sessão" data-tip="Terminar sessão">' + UI.icon('sair') + '</button></div></div></aside>' +
+      '<div class="nx-main"><header class="nx-top"><button class="nx-iconbtn nx-menu-btn" type="button" data-shell="menu" aria-label="Abrir menu">' + UI.icon('menu') + '</button>' +
+      '<div class="nx-top-title"><h1>' + esc(title) + '</h1><span>' + esc(sub || dataLonga()) + '</span></div>' +
+      (cfg.search ? '<div class="nx-search">' + UI.icon('procurar') + '<input type="search" id="nx-q" placeholder="' + esc(cfg.searchHint) + '" aria-label="Pesquisar" autocomplete="off"><div class="nx-pop" id="nx-q-pop" hidden></div></div>' : '') +
+      '<div class="nx-top-actions"><button class="nx-iconbtn" type="button" data-shell="personalizar" aria-label="Personalizar para o cliente" data-tip="Personalizar nome, cor e logótipo">' + UI.icon('paleta') + '</button>' +
+      '<button class="nx-iconbtn" type="button" data-shell="tema" aria-label="Alternar tema claro/escuro" data-tip="Tema claro ou escuro">' + UI.icon(App.isDark() ? 'sol' : 'lua') + '</button>' +
+      '<div class="nx-popwrap"><button class="nx-iconbtn" type="button" data-shell="alertas" aria-label="Alertas" aria-expanded="false">' + UI.icon('sino') + (alerts.length ? '<span class="dot">' + alerts.length + '</span>' : '') + '</button><div class="nx-pop" id="nx-alertas" hidden><div class="nx-pop-head">A precisar de atenção ' + UI.badge(alerts.length + '', alerts.length ? 'warn' : 'ok') + '</div>' + alertsHtml(alerts) + '</div></div></div></header>' +
       '<main class="nx-page" id="nx-view"></main></div></div>';
   }
   function render(keepScroll) {
     if (!NX.auth.session()) return renderLogin();
     var h = parseHash(), def = cfg.routes[h.name];
-    if (!def || (def.perm && !NX.auth.can(def.perm))) { location.hash = cfg.home; if (h.name === cfg.home) return; return; }
-    var y = keepScroll ? window.scrollY : 0;
-    var out = def.render(h.id);
+    if (!def || (def.perm && !NX.auth.can(def.perm))) { if (h.name !== cfg.home) location.hash = cfg.home; return; }
+    var y = keepScroll ? window.scrollY : 0, out = def.render(h.id);
     if (!out) { location.hash = def.fallback || cfg.home; return; }
-    rootEl.innerHTML = shellHtml(h.name, out.title);
+    rootEl.innerHTML = shellHtml(h.name, out.title, out.sub);
     var view = rootEl.querySelector('#nx-view');
     view.innerHTML = out.html;
     current = { def: def, id: h.id, actions: out.actions || {} };
     if (out.mount) out.mount(view);
+    if (!keepScroll) UI.countUp(view);
+    var q = rootEl.querySelector('#nx-q');
+    if (q) q.addEventListener('input', function () {
+      var pop = rootEl.querySelector('#nx-q-pop'), res = q.value.trim().length >= 2 ? cfg.search(q.value.trim().toLowerCase()) : null;
+      pop.hidden = !res; if (res) pop.innerHTML = res.length ? res.slice(0, 8).map(function (r) { return '<a href="#' + r.href + '"><span class="nx-chipico" style="width:32px;height:32px;border-radius:9px">' + UI.icon(r.icon) + '</span><span><b>' + esc(r.label) + '</b><span class="nx-muted nx-small">' + esc(r.sub) + '</span></span></a>'; }).join('') : UI.empty('Sem resultados para «' + q.value.trim() + '».');
+    });
     window.scrollTo(0, y);
   }
-  function boot() { openStore(); if (!location.hash) location.hash = cfg.home; render(); }
 
   document.addEventListener('click', function (e) {
     if (!rootEl) return;
-    var sh = e.target.closest('[data-shell]');
+    var pops = rootEl.querySelectorAll('.nx-pop:not([hidden])'), sh = e.target.closest('[data-shell]');
+    Array.prototype.forEach.call(pops, function (p) { if (!p.parentNode.contains(e.target) || e.target.closest('a')) p.hidden = true; });
     if (sh) {
-      if (sh.dataset.shell === 'menu') rootEl.querySelector('.nx-shell').classList.toggle('is-open');
-      if (sh.dataset.shell === 'sair') { NX.auth.logout(); history.replaceState(null, '', location.pathname + location.search); render(); }
+      var k = sh.dataset.shell;
+      if (k === 'menu') rootEl.querySelector('.nx-shell').classList.toggle('is-open');
+      else if (k === 'sair') { NX.auth.logout(); history.replaceState(null, '', location.pathname + location.search); render(); }
+      else if (k === 'tema') { setTheme(App.isDark() ? 'light' : 'dark'); App.refresh(); }
+      else if (k === 'personalizar') App.personalizar();
+      else if (k === 'alertas') { var p = rootEl.querySelector('#nx-alertas'); p.hidden = !p.hidden; }
       return;
     }
     var shell = rootEl.querySelector('.nx-shell.is-open');
-    if (shell && !e.target.closest('.nx-side')) { shell.classList.remove('is-open'); return; }
+    if (shell && (!e.target.closest('.nx-side') || e.target.closest('.nx-side a'))) shell.classList.remove('is-open');
     var act = e.target.closest('[data-act]');
     if (act && current && current.actions[act.dataset.act]) { e.preventDefault(); current.actions[act.dataset.act](act.dataset.id, act); return; }
     var row = e.target.closest('[data-href]');
@@ -532,8 +782,9 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   App.start = function (config) {
     cfg = App.config = config; rootEl = document.getElementById('nx-root');
     document.title = cfg.nome;
+    var tema = NX.store.global.get('tema'); if (tema) document.documentElement.setAttribute('data-theme', tema);
     NX.auth.init(cfg);
-    if (NX.auth.session()) boot(); else renderLogin();
+    if (NX.auth.session()) { openStore(); if (!location.hash) location.hash = cfg.home; render(); } else renderLogin();
   };
 })();
 </script>
@@ -573,6 +824,9 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   L.faixaStock = function (dias) { return dias <= 30 ? 0 : dias <= 60 ? 1 : dias <= 90 ? 2 : 3; };
   L.FAIXAS = ['0–30 dias', '31–60 dias', '61–90 dias', '+90 dias'];
   L.garantiaAte = function (venda) { return NX.util.addMonths(venda.data, venda.garantiaMeses || 18); };
+  /* Prestação mensal constante (sistema francês). tan em %, ex.: 8.5. Simulação indicativa. */
+  L.prestacao = function (capital, tan, meses) { if (capital <= 0 || meses <= 0) return 0; var i = tan / 1200; return i === 0 ? capital / meses : capital * i / (1 - Math.pow(1 + i, -meses)); };
+  L.TIPOS = [['hatch', 'Utilitário / compacto'], ['suv', 'SUV'], ['sedan', 'Berlina'], ['carrinha', 'Carrinha']];
   L.nomeViatura = function (v) { return v.marca + ' ' + v.modelo; };
 })();
 </script>
@@ -585,29 +839,29 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   var NX = window.NX, U = NX.util;
 
   NX.standTenants = [
-    { id: 'valesereno', branding: { nome: 'Vale Sereno Automóveis', cor: '#0B6E8F', localidade: 'Setúbal', morada: 'Av. das Laranjeiras, 120 · 2900-000 Setúbal', nif: '999 999 990', telefone: '900 100 200', email: 'geral@valesereno.exemplo.pt' },
+    { id: 'valesereno', rotulo: 'Stand médio', branding: { nome: 'Vale Sereno Automóveis', cor: '#0B6E8F', localidade: 'Setúbal', morada: 'Av. das Laranjeiras, 120 · 2900-000 Setúbal', nif: '999 999 990', telefone: '900 100 200', email: 'geral@valesereno.exemplo.pt' },
       users: [{ id: 'u1', nome: 'Helena Vasques', papel: 'admin' }, { id: 'u2', nome: 'Rui Castanho', papel: 'vendedor' }, { id: 'u3', nome: 'Marta Leiria', papel: 'vendedor' }], stock: 15, vendidas: [2, 2, 3, 2, 3, 3] },
-    { id: 'atlantica', branding: { nome: 'Atlântica Motors', cor: '#A8431A', localidade: 'Braga', morada: 'Rua do Pinhal, 48 · 4700-000 Braga', nif: '999 999 990', telefone: '900 300 400', email: 'geral@atlanticamotors.exemplo.pt' },
+    { id: 'atlantica', rotulo: 'Stand pequeno', branding: { nome: 'Atlântica Motors', cor: '#A8431A', localidade: 'Braga', morada: 'Rua do Pinhal, 48 · 4700-000 Braga', nif: '999 999 990', telefone: '900 300 400', email: 'geral@atlanticamotors.exemplo.pt' },
       users: [{ id: 'u1', nome: 'Duarte Seixas', papel: 'admin' }, { id: 'u2', nome: 'Inês Rolão', papel: 'vendedor' }], stock: 8, vendidas: [1, 1, 2, 1, 1, 2] }
   ];
 
-  // marca, modelo, versão, combustível, caixa, idade (anos), PVP de referência
+  // marca, modelo, versão, combustível, caixa, idade (anos), PVP de referência, carroçaria, potência (cv)
   var CAT = [
-    ['Renault', 'Clio', '1.5 dCi Intens', 'Diesel', 'Manual', 6, 14900], ['Peugeot', '208', '1.2 PureTech Allure', 'Gasolina', 'Manual', 5, 15900],
-    ['Peugeot', '2008', '1.5 BlueHDi GT Line', 'Diesel', 'Automática', 4, 22900], ['Volkswagen', 'Golf', '1.6 TDI Confortline', 'Diesel', 'Manual', 7, 17500],
-    ['Seat', 'Leon', '1.0 TSI Style', 'Gasolina', 'Manual', 5, 16900], ['BMW', 'Série 1', '116d Line Sport', 'Diesel', 'Automática', 6, 21900],
-    ['Mercedes-Benz', 'Classe A', '180 d AMG Line', 'Diesel', 'Automática', 5, 27900], ['Nissan', 'Qashqai', '1.5 dCi N-Connecta', 'Diesel', 'Manual', 7, 18900],
-    ['Toyota', 'Yaris', '1.5 Hybrid Comfort', 'Híbrido', 'Automática', 4, 18500], ['Tesla', 'Model 3', 'Standard Range Plus', 'Elétrico', 'Automática', 4, 29900],
-    ['Fiat', '500', '1.0 Hybrid Lounge', 'Híbrido', 'Manual', 4, 12900], ['Citroën', 'C3', '1.2 PureTech Shine', 'Gasolina', 'Manual', 6, 11900],
-    ['Opel', 'Corsa', '1.2 Elegance', 'Gasolina', 'Manual', 4, 14500], ['Renault', 'Captur', '1.0 TCe Exclusive', 'Gasolina', 'Manual', 5, 17900],
-    ['Ford', 'Focus', '1.5 EcoBlue ST-Line', 'Diesel', 'Manual', 6, 16900], ['Audi', 'A3 Sportback', '30 TDI S line', 'Diesel', 'Automática', 5, 26500],
-    ['Dacia', 'Duster', '1.5 Blue dCi Prestige', 'Diesel', 'Manual', 4, 18900], ['Hyundai', 'Kauai', 'EV 39 kWh Premium', 'Elétrico', 'Automática', 5, 22500],
-    ['Renault', 'Mégane Sport Tourer', '1.5 dCi Limited', 'Diesel', 'Manual', 7, 13900], ['Volkswagen', 'Polo', '1.0 TSI Life', 'Gasolina', 'Manual', 3, 17900],
-    ['Mini', 'Cooper D', '1.5 Chili', 'Diesel', 'Manual', 8, 15900], ['Volvo', 'XC40', 'D3 Momentum', 'Diesel', 'Automática', 6, 27500],
-    ['Kia', 'Sportage', '1.6 CRDi GT Line', 'Diesel', 'Automática', 6, 23900], ['Skoda', 'Octavia Break', '2.0 TDI Style', 'Diesel', 'Automática', 5, 22900],
-    ['Renault', 'Zoe', 'R110 Intens', 'Elétrico', 'Automática', 5, 15900], ['Mercedes-Benz', 'Classe C', '220 d Avantgarde', 'Diesel', 'Automática', 7, 25900],
-    ['BMW', 'Série 3 Touring', '320d Advantage', 'Diesel', 'Automática', 6, 26900], ['Peugeot', '308 SW', '1.5 BlueHDi Allure', 'Diesel', 'Manual', 6, 15900],
-    ['Seat', 'Ibiza', '1.0 TSI FR', 'Gasolina', 'Manual', 4, 15900], ['Toyota', 'C-HR', '1.8 Hybrid Square', 'Híbrido', 'Automática', 6, 21900]
+    ['Renault', 'Clio', '1.5 dCi Intens', 'Diesel', 'Manual', 6, 14900, 'hatch', 90], ['Peugeot', '208', '1.2 PureTech Allure', 'Gasolina', 'Manual', 5, 15900, 'hatch', 100],
+    ['Peugeot', '2008', '1.5 BlueHDi GT Line', 'Diesel', 'Automática', 4, 22900, 'suv', 130], ['Volkswagen', 'Golf', '1.6 TDI Confortline', 'Diesel', 'Manual', 7, 17500, 'hatch', 115],
+    ['Seat', 'Leon', '1.0 TSI Style', 'Gasolina', 'Manual', 5, 16900, 'hatch', 110], ['BMW', 'Série 1', '116d Line Sport', 'Diesel', 'Automática', 6, 21900, 'hatch', 116],
+    ['Mercedes-Benz', 'Classe A', '180 d AMG Line', 'Diesel', 'Automática', 5, 27900, 'hatch', 116], ['Nissan', 'Qashqai', '1.5 dCi N-Connecta', 'Diesel', 'Manual', 7, 18900, 'suv', 115],
+    ['Toyota', 'Yaris', '1.5 Hybrid Comfort', 'Híbrido', 'Automática', 4, 18500, 'hatch', 116], ['Tesla', 'Model 3', 'Standard Range Plus', 'Elétrico', 'Automática', 4, 29900, 'sedan', 283],
+    ['Fiat', '500', '1.0 Hybrid Lounge', 'Híbrido', 'Manual', 4, 12900, 'hatch', 70], ['Citroën', 'C3', '1.2 PureTech Shine', 'Gasolina', 'Manual', 6, 11900, 'hatch', 83],
+    ['Opel', 'Corsa', '1.2 Elegance', 'Gasolina', 'Manual', 4, 14500, 'hatch', 100], ['Renault', 'Captur', '1.0 TCe Exclusive', 'Gasolina', 'Manual', 5, 17900, 'suv', 100],
+    ['Ford', 'Focus', '1.5 EcoBlue ST-Line', 'Diesel', 'Manual', 6, 16900, 'hatch', 120], ['Audi', 'A3 Sportback', '30 TDI S line', 'Diesel', 'Automática', 5, 26500, 'hatch', 116],
+    ['Dacia', 'Duster', '1.5 Blue dCi Prestige', 'Diesel', 'Manual', 4, 18900, 'suv', 115], ['Hyundai', 'Kauai', 'EV 39 kWh Premium', 'Elétrico', 'Automática', 5, 22500, 'suv', 136],
+    ['Renault', 'Mégane Sport Tourer', '1.5 dCi Limited', 'Diesel', 'Manual', 7, 13900, 'carrinha', 115], ['Volkswagen', 'Polo', '1.0 TSI Life', 'Gasolina', 'Manual', 3, 17900, 'hatch', 95],
+    ['Mini', 'Cooper D', '1.5 Chili', 'Diesel', 'Manual', 8, 15900, 'hatch', 116], ['Volvo', 'XC40', 'D3 Momentum', 'Diesel', 'Automática', 6, 27500, 'suv', 150],
+    ['Kia', 'Sportage', '1.6 CRDi GT Line', 'Diesel', 'Automática', 6, 23900, 'suv', 136], ['Skoda', 'Octavia Break', '2.0 TDI Style', 'Diesel', 'Automática', 5, 22900, 'carrinha', 150],
+    ['Renault', 'Zoe', 'R110 Intens', 'Elétrico', 'Automática', 5, 15900, 'hatch', 108], ['Mercedes-Benz', 'Classe C', '220 d Avantgarde', 'Diesel', 'Automática', 7, 25900, 'sedan', 194],
+    ['BMW', 'Série 3 Touring', '320d Advantage', 'Diesel', 'Automática', 6, 26900, 'carrinha', 190], ['Peugeot', '308 SW', '1.5 BlueHDi Allure', 'Diesel', 'Manual', 6, 15900, 'carrinha', 130],
+    ['Seat', 'Ibiza', '1.0 TSI FR', 'Gasolina', 'Manual', 4, 15900, 'hatch', 110], ['Toyota', 'C-HR', '1.8 Hybrid Square', 'Híbrido', 'Automática', 6, 21900, 'suv', 122]
   ];
   var NOMES = ['Tomás', 'Beatriz', 'Gonçalo', 'Carolina', 'Vasco', 'Leonor', 'Simão', 'Matilde', 'Bernardo', 'Íris', 'Lourenço', 'Clara', 'Afonso', 'Júlia', 'Xavier', 'Alice', 'Sebastião', 'Rita'];
   var APELIDOS = ['Quintela', 'Barroso', 'Paixão', 'Lameiras', 'Serrano', 'Valadas', 'Cordeiro', 'Meireles', 'Arouca', 'Teles', 'Pimentel', 'Sardinha', 'Vilarinho', 'Brandão'];
@@ -616,6 +870,7 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   var ORIGENS_V = ['Retoma', 'Particular', 'Leilão', 'Importação', 'Ex-renting'];
   var ORIGENS_L = ['Portal de anúncios', 'Website', 'Instagram', 'Visita ao stand', 'Recomendação', 'Telefone'];
   var ACOES = ['Ligar para agendar visita', 'Enviar proposta por e-mail', 'Confirmar test-drive', 'Enviar simulação de financiamento', 'Avaliar retoma', 'Voltar a contactar'];
+  var EQUIP = ['Navegação GPS', 'Câmara traseira', 'Sensores de estacionamento', 'Cruise control', 'Apple CarPlay / Android Auto', 'Bancos aquecidos', 'Faróis LED', 'Jantes de liga leve', 'Ar condicionado automático', 'Teto panorâmico', 'Start/Stop', 'Bluetooth', 'Livro de revisões', 'Um só dono'];
   var LETRAS = 'ABCDEFGHJKLMNPQRSTUVXZ';
 
   NX.standSeed = function (tenantId) {
@@ -635,6 +890,7 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
       if (r() < 0.5) desp.push({ id: 'd' + (++n), tipo: 'Legalização', descricao: 'Inspeção periódica e registo', valor: 101, data: hoje });
       return {
         id: 'v' + String(i + 1).padStart(3, '0'), marca: c[0], modelo: c[1], versao: c[2], combustivel: c[3], caixa: c[4], ano: anoV, mes: int(1, 12),
+        tipo: c[7], cv: c[8], equip: EQUIP.slice().sort(function () { return r() - 0.5; }).slice(0, int(5, 8)),
         km: r50(idade * int(11000, 21000)), cor: pick(CORES), matricula: anoV >= 2021 ? let2() + '-' + d2() + '-' + let2() : d2() + '-' + let2() + '-' + d2(),
         precoCompra: r50(pvp * (0.80 + r() * 0.08)), precoVenda: pvp, regimeIva: geral ? 'geral' : 'margem', origem: geral ? 'Ex-renting' : pick(ORIGENS_V.slice(0, 4)),
         despesas: desp, estado: 'disponivel', dataEntrada: hoje, dataVenda: null, inspecaoAte: U.addDays(hoje, int(20, 330)), notas: ''
@@ -688,65 +944,93 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   function byId(list) { var m = {}; list.forEach(function (x) { m[x.id] = x; }); return m; }
   function userName(id) { var u = A.tenant().users.find(function (x) { return x.id === id; }); return u ? u.nome : '—'; }
   function estadoBadge(v) { var e = L.ESTADOS[v.estado]; return UI.badge(e[0], e[1]); }
-  function vehCell(v) { return '<div class="nx-veh">' + UI.carThumb(v.cor) + '<div><b>' + esc(L.nomeViatura(v)) + '</b><span class="nx-muted nx-small">' + esc(v.versao) + ' · ' + esc(v.matricula) + '</span></div></div>'; }
+  function vehCell(v) { return '<div class="nx-veh">' + UI.carStage(v, 'thumb') + '<div><b>' + esc(L.nomeViatura(v)) + '</b><span class="nx-muted nx-small">' + esc(v.versao) + ' · ' + esc(v.matricula) + '</span></div></div>'; }
+  function person(nome, sub) { return '<div class="nx-person">' + UI.avatar(nome, 'sm') + '<span><b>' + esc(nome) + '</b>' + (sub ? '<span class="nx-muted nx-small">' + esc(sub) + '</span>' : '') + '</span></div>'; }
   function kEur(n) { return (n / 1000).toLocaleString('pt-PT', { maximumFractionDigits: 1 }) + ' k€'; }
   function money(n, signed) { return '<span class="nx-num' + (signed ? (n >= 0 ? ' nx-pos' : ' nx-neg') : '') + '">' + U.eur(n) + '</span>'; }
+  function quando(iso, hoje) { var d = U.days(hoje, iso); return d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : d === -1 ? 'Ontem' : U.fmtDate(iso).slice(0, 5); }
   var COMB = ['Diesel', 'Gasolina', 'Híbrido', 'Elétrico', 'GPL'], CORES = ['Branco', 'Preto', 'Cinzento', 'Prata', 'Azul', 'Vermelho', 'Verde'];
 
+  /* Alertas partilhados entre o painel e o sino da barra superior */
+  NX.standAlerts = function () {
+    var hoje = U.today(), stock = S.list('viaturas').filter(L.emStock), out = [];
+    stock.filter(function (v) { return L.diasStock(v, hoje) > 90; }).forEach(function (v) { out.push({ tone: 'crit', href: 'viatura-' + v.id, title: L.nomeViatura(v) + ' há ' + L.diasStock(v, hoje) + ' dias em stock', text: fin() ? U.eur(L.custo(v)) + ' de capital parado. Rever preço ou canal de venda.' : 'Viatura parada. Reforçar divulgação.' }); });
+    S.list('leads').filter(function (l) { return L.FASES_ATIVAS.indexOf(l.fase) >= 0 && l.proximaData && l.proximaData < hoje; }).forEach(function (l) { out.push({ tone: 'warn', href: 'leads', title: 'Contacto em atraso: ' + l.nome, text: l.proximaAcao + ' — previsto para ' + U.fmtDate(l.proximaData) }); });
+    stock.filter(function (v) { return v.estado === 'preparacao' && L.diasStock(v, hoje) > 15; }).forEach(function (v) { out.push({ tone: 'warn', href: 'viatura-' + v.id, title: L.nomeViatura(v) + ' em preparação há ' + L.diasStock(v, hoje) + ' dias', text: 'Ainda não está à venda.' }); });
+    stock.filter(function (v) { return v.inspecaoAte && U.days(hoje, v.inspecaoAte) <= 30; }).forEach(function (v) { out.push({ tone: 'info', href: 'viatura-' + v.id, title: 'Inspeção de ' + L.nomeViatura(v) + ' termina a ' + U.fmtDate(v.inspecaoAte), text: 'Matrícula ' + v.matricula }); });
+    return out;
+  };
+  NX.standSearch = function (q) {
+    var out = [];
+    S.list('viaturas').forEach(function (v) { if ((v.marca + ' ' + v.modelo + ' ' + v.versao + ' ' + v.matricula).toLowerCase().indexOf(q) >= 0) out.push({ icon: 'carro', href: 'viatura-' + v.id, label: L.nomeViatura(v), sub: v.matricula + ' · ' + L.ESTADOS[v.estado][0] + ' · ' + U.eur(v.precoVenda) }); });
+    S.list('leads').forEach(function (l) { if (l.nome.toLowerCase().indexOf(q) >= 0) out.push({ icon: 'leads', href: 'leads', label: l.nome, sub: 'Lead · ' + l.origem }); });
+    S.list('clientes').forEach(function (c) { if (c.nome.toLowerCase().indexOf(q) >= 0) out.push({ icon: 'clientes', href: 'clientes', label: c.nome, sub: 'Cliente · ' + (c.localidade || c.telefone || '') }); });
+    return out;
+  };
+
   /* ================= Painel ================= */
+  var metrica = 'fat';
   R.painel = { render: function () {
-    var hoje = U.today(), mes = U.monthKey(hoje), mesAnt = U.monthKey(U.addMonths(hoje, -1));
+    var hoje = U.today(), mes = U.monthKey(hoje), u = A.user(), hora = new Date().getHours();
     var viaturas = S.list('viaturas'), vendas = S.list('vendas'), leads = S.list('leads'), vm = byId(viaturas), cm = byId(S.list('clientes'));
     var stock = viaturas.filter(L.emStock), ativos = leads.filter(function (l) { return L.FASES_ATIVAS.indexOf(l.fase) >= 0; });
-    var atrasados = ativos.filter(function (l) { return l.proximaData && l.proximaData < hoje; });
-    function doMes(k) { return vendas.filter(function (s) { return U.monthKey(s.data) === k; }); }
+    var atrasados = ativos.filter(function (l) { return l.proximaData && l.proximaData < hoje; }), alertas = NX.standAlerts();
     function liq(s) { return vm[s.viaturaId] ? L.resultado(vm[s.viaturaId], s.precoFinal).liquida : 0; }
-    var vMes = doMes(mes), vAnt = doMes(mesAnt), fat = U.sum(vMes, function (s) { return s.precoFinal; }), margem = U.sum(vMes, liq);
-    var d = vMes.length - vAnt.length, delta = d === 0 ? 'igual ao mês anterior' : '<span class="' + (d > 0 ? 'nx-delta-up">▲ +' : 'nx-delta-down">▼ ') + d + '</span> face ao mês anterior';
+    var meses = []; for (var i = 5; i >= 0; i--) meses.push(U.monthKey(U.addMonths(hoje.slice(0, 8) + '01', -i)));
+    var porMes = meses.map(function (k) { var vs = vendas.filter(function (s) { return U.monthKey(s.data) === k; }); return { k: k, n: vs.length, fat: U.sum(vs, function (s) { return s.precoFinal; }), mar: U.sum(vs, liq) }; });
+    var m0 = porMes[5], m1 = porMes[4], dN = m0.n - m1.n, dM = m1.mar ? (m0.mar - m1.mar) / Math.abs(m1.mar) : 0;
     var vendidas = viaturas.filter(function (v) { return v.estado === 'vendido'; }), rot = vendidas.length ? Math.round(U.sum(vendidas, function (v) { return L.diasStock(v, hoje); }) / vendidas.length) : 0;
 
-    var kpis = [UI.kpi('Viaturas em stock', stock.length, 'Valor de venda ' + U.eur(U.sum(stock, function (v) { return v.precoVenda; })))];
-    if (fin()) kpis.push(UI.kpi('Capital investido', U.eur(U.sum(stock, L.custo)), 'Compra + preparação do stock'));
-    kpis.push(UI.kpi('Vendas este mês', vMes.length, (fin() ? U.eur(fat) + ' · ' : '') + delta));
-    if (fin()) kpis.push(UI.kpi('Margem líquida do mês', U.eur(margem), fat ? U.pct(margem / fat) + ' da faturação, após IVA' : 'Sem vendas este mês'));
-    kpis.push(UI.kpi('Leads ativos', ativos.length, atrasados.length ? '<span class="nx-late">' + atrasados.length + ' com ação em atraso</span>' : 'Todos em dia'));
-    kpis.push(UI.kpi('Rotação média', rot + ' dias', 'Tempo em stock das viaturas vendidas'));
+    var kpis = [UI.kpi({ icon: 'carro', label: 'Viaturas em stock', value: stock.length, count: stock.length, sub: 'Valor de venda <b class="nx-num">' + U.eur(U.sum(stock, function (v) { return v.precoVenda; })) + '</b>' })];
+    if (fin()) kpis.push(UI.kpi({ icon: 'cofre', tone: 'violet', label: 'Capital investido', value: U.eur(U.sum(stock, L.custo)), count: U.sum(stock, L.custo), fmt: 'eur', sub: 'Compra + preparação do stock' }));
+    kpis.push(UI.kpi({ icon: 'vendas', tone: 'ok', label: 'Vendas este mês', value: m0.n, count: m0.n, trend: { dir: dN > 0 ? 'up' : dN < 0 ? 'down' : '', text: dN === 0 ? '= mês anterior' : (dN > 0 ? '▲ +' : '▼ ') + dN + ' vs. mês anterior' }, sub: fin() ? '<b class="nx-num">' + U.eur(m0.fat) + '</b> faturados' : 'Unidades entregues', spark: porMes.map(function (x) { return x.n; }) }));
+    if (fin()) kpis.push(UI.kpi({ icon: 'tendencia', tone: 'ok', label: 'Margem líquida do mês', value: U.eur(m0.mar), count: m0.mar, fmt: 'eur', trend: m1.mar ? { dir: dM >= 0 ? 'up' : 'down', text: (dM >= 0 ? '▲ +' : '▼ ') + U.pct(dM).replace(' %', '%') } : null, sub: m0.fat ? U.pct(m0.mar / m0.fat) + ' da faturação, após IVA' : 'Sem vendas este mês', spark: porMes.map(function (x) { return x.mar; }) }));
+    kpis.push(UI.kpi({ icon: 'leads', tone: 'info', label: 'Leads ativos', value: ativos.length, count: ativos.length, sub: atrasados.length ? '<span class="nx-late">' + atrasados.length + ' com contacto em atraso</span>' : 'Todos em dia' }));
+    kpis.push(UI.kpi({ icon: 'relogio', tone: 'warn', label: 'Rotação média', value: rot + ' dias', count: rot, suffix: ' dias', sub: 'Tempo em stock até à venda' }));
 
-    var meses = []; for (var i = 5; i >= 0; i--) meses.push(U.monthKey(U.addMonths(hoje.slice(0, 8) + '01', -i)));
-    var serie = meses.map(function (k) { var vs = doMes(k), f = U.sum(vs, function (s) { return s.precoFinal; });
-      return fin() ? { label: U.monthLabel(k), value: f, tip: U.monthLabel(k) + '\nFaturação: ' + U.eur(f) + '\nUnidades: ' + vs.length + '\nMargem líquida: ' + U.eur(U.sum(vs, liq)) } : { label: U.monthLabel(k), value: vs.length, tip: U.monthLabel(k) + ': ' + vs.length + ' viaturas vendidas' }; });
+    function chart() {
+      var M = { fat: ['Faturação', function (x) { return x.fat; }, kEur], mar: ['Margem líquida', function (x) { return x.mar; }, kEur], n: ['Unidades', function (x) { return x.n; }, function (n) { return String(Math.round(n * 10) / 10).replace('.', ','); }] }[fin() ? metrica : 'n'];
+      return UI.barChart(porMes.map(function (x) { return { label: U.monthLabel(x.k), value: M[1](x), tip: U.monthLabel(x.k) + '\nUnidades: ' + x.n + (fin() ? '\nFaturação: ' + U.eur(x.fat) + '\nMargem líquida: ' + U.eur(x.mar) : '') }; }), M[2]);
+    }
+    var est = { disponivel: 0, reservado: 0, preparacao: 0 }; stock.forEach(function (v) { est[v.estado]++; });
+    var donut = UI.donut([{ label: 'Disponíveis', value: est.disponivel, color: 'var(--ok)' }, { label: 'Reservadas', value: est.reservado, color: 'var(--info)' }, { label: 'Em preparação', value: est.preparacao, color: 'var(--warn)' }], String(stock.length), 'em stock');
 
-    var alertas = [];
-    stock.filter(function (v) { return L.diasStock(v, hoje) > 90; }).forEach(function (v) { alertas.push(['crit', 'viatura-' + v.id, L.nomeViatura(v) + ' há ' + L.diasStock(v, hoje) + ' dias em stock', fin() ? U.eur(L.custo(v)) + ' de capital parado. Rever preço ou canal de venda.' : 'Viatura parada. Reforçar divulgação.']); });
-    atrasados.forEach(function (l) { alertas.push(['warn', 'leads', 'Contacto em atraso: ' + l.nome, l.proximaAcao + ' — previsto para ' + U.fmtDate(l.proximaData)]); });
-    stock.filter(function (v) { return v.estado === 'preparacao' && L.diasStock(v, hoje) > 15; }).forEach(function (v) { alertas.push(['warn', 'viatura-' + v.id, L.nomeViatura(v) + ' em preparação há ' + L.diasStock(v, hoje) + ' dias', 'Ainda não está à venda.']); });
-    stock.filter(function (v) { return v.inspecaoAte && U.days(hoje, v.inspecaoAte) <= 30; }).forEach(function (v) { alertas.push(['info', 'viatura-' + v.id, 'Inspeção de ' + L.nomeViatura(v) + ' termina a ' + U.fmtDate(v.inspecaoAte), 'Matrícula ' + v.matricula]); });
+    var agenda = ativos.filter(function (l) { return l.proximaData; }).sort(function (a, b) { return a.proximaData < b.proximaData ? -1 : 1; }).slice(0, 5).map(function (l) { var late = l.proximaData < hoje;
+      return '<a class="nx-spread" href="#leads" style="text-decoration:none;color:inherit;flex-wrap:nowrap">' + person(l.nome, l.proximaAcao) + '<span class="nx-badge plain ' + (late ? 'crit' : l.proximaData === hoje ? 'warn' : '') + '">' + quando(l.proximaData, hoje) + '</span></a>'; }).join('');
+    var eq = A.tenant().users.map(function (x) { var vs = vendas.filter(function (s) { return s.vendedorId === x.id; }); return { nome: x.nome, n: vs.length, fat: U.sum(vs, function (s) { return s.precoFinal; }) }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; });
+    var topN = eq.length ? eq[0].n : 1, equipa = eq.map(function (x) { return '<div><div class="nx-spread" style="flex-wrap:nowrap;margin-bottom:8px">' + person(x.nome, x.n + ' vendas em 6 meses') + (fin() ? '<b class="nx-num">' + U.eur(x.fat) + '</b>' : '') + '</div>' + UI.progress(x.n / topN * 100) + '</div>'; }).join('');
 
     var faixas = [0, 0, 0, 0], faixasVal = [0, 0, 0, 0];
     stock.forEach(function (v) { var f = L.faixaStock(L.diasStock(v, hoje)); faixas[f]++; faixasVal[f] += L.custo(v); });
-    var maxF = Math.max.apply(null, faixas.concat([1]));
-    var aging = L.FAIXAS.map(function (lab, i) { return '<div class="nx-hbar" data-tip="' + esc(lab + ': ' + faixas[i] + ' viaturas' + (fin() ? '\nCapital: ' + U.eur(faixasVal[i]) : '')) + '"><span class="nx-small">' + lab + '</span><div class="nx-hbar-track"><div class="nx-hbar-fill" style="width:' + (faixas[i] / maxF * 100) + '%;background:color-mix(in srgb, var(--brand) ' + (40 + i * 20) + '%, var(--surface))"></div></div><b class="nx-num">' + faixas[i] + '</b></div>'; }).join('');
-
+    var maxF = Math.max.apply(null, faixas.concat([1])), corF = ['var(--ok)', 'var(--info)', 'var(--warn)', 'var(--crit)'];
+    var aging = L.FAIXAS.map(function (lab, i) { return '<div class="nx-hbar" data-tip="' + esc(lab + ': ' + faixas[i] + ' viaturas' + (fin() ? '\nCapital: ' + U.eur(faixasVal[i]) : '')) + '"><span class="nx-small">' + lab + '</span>' + UI.progress(faixas[i] / maxF * 100, corF[i]) + '<b class="nx-num">' + faixas[i] + '</b></div>'; }).join('');
     var ult = vendas.slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; }).slice(0, 5).map(function (s) { var v = vm[s.viaturaId], c = cm[s.clienteId];
-      return '<tr data-href="venda-' + s.id + '"><td class="nx-num">' + U.fmtDate(s.data) + '</td><td>' + esc(v ? L.nomeViatura(v) : '—') + '</td><td>' + esc(c ? c.nome : '—') + '</td><td class="r">' + money(s.precoFinal) + '</td></tr>'; }).join('');
+      return '<tr data-href="venda-' + s.id + '"><td>' + (v ? vehCell(v) : '—') + '</td><td>' + esc(c ? c.nome : '—') + '</td><td class="nx-num nx-muted">' + U.fmtDate(s.data) + '</td><td class="r"><b>' + money(s.precoFinal) + '</b></td></tr>'; }).join('');
 
     return { title: 'Painel', html:
-      '<div class="nx-grid kpis">' + kpis.join('') + '</div>' +
-      '<div class="nx-split"><section class="nx-card"><div class="nx-card-head"><h2>' + (fin() ? 'Faturação nos últimos 6 meses' : 'Viaturas vendidas nos últimos 6 meses') + '</h2></div>' + UI.barChart(serie, fin() ? kEur : function (n) { return String(Math.round(n * 10) / 10).replace('.', ','); }) + '</section>' +
-      '<section class="nx-card"><div class="nx-card-head"><h2>A precisar de atenção</h2>' + UI.badge(alertas.length + '', alertas.length ? 'warn' : 'ok') + '</div><div class="nx-list">' + (alertas.length ? alertas.slice(0, 7).map(function (a) { return '<a class="nx-alert ' + a[0] + '" href="#' + a[1] + '">' + UI.icon(a[0] === 'info' ? 'relogio' : 'alerta') + '<span><b>' + esc(a[2]) + '</b><span class="nx-muted nx-small">' + esc(a[3]) + '</span></span></a>'; }).join('') : UI.empty('Sem alertas. Tudo em dia.')) + '</div></section></div>' +
-      '<div class="nx-split"><section class="nx-card"><div class="nx-card-head"><h2>Últimas vendas</h2><a class="nx-btn is-sm" href="#vendas">Ver todas</a></div><div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Data</th><th>Viatura</th><th>Cliente</th><th class="r">Preço</th></tr></thead><tbody>' + ult + '</tbody></table></div></section>' +
-      '<section class="nx-card"><div class="nx-card-head"><h2>Antiguidade do stock</h2></div>' + aging + '<p class="nx-note" style="margin-top:10px">Viaturas com mais de 90 dias consomem capital e margem. Meta habitual: rotação abaixo de 60 dias.</p></section></div>' };
+      '<section class="nx-hero"><div><span class="nx-hero-eyebrow">' + esc(S.settings().nome) + '</span><h2>' + (hora < 12 ? 'Bom dia' : hora < 20 ? 'Boa tarde' : 'Boa noite') + ', ' + esc(u.nome.split(' ')[0]) + '</h2>' +
+      '<p>' + stock.length + ' viaturas em stock e ' + m0.n + ' vendas este mês' + (fin() ? ', com ' + U.eur(m0.mar) + ' de margem líquida' : '') + '. ' + (atrasados.length ? atrasados.length + ' contactos aguardam resposta.' : 'Todos os contactos estão em dia.') + '</p>' +
+      '<div class="nx-row"><a class="nx-btn is-solid" href="#viaturas">' + UI.icon('carro') + 'Ver stock</a><a class="nx-btn is-glass" href="#leads">' + UI.icon('leads') + 'Acompanhar leads</a></div></div><div class="nx-hero-art">' + UI.carSvg('suv', '#EEF1F6') + '</div></section>' +
+      '<div class="nx-grid kpis' + (kpis.length === 4 ? ' n4' : '') + '">' + kpis.join('') + '</div>' +
+      '<div class="nx-split"><section class="nx-card"><div class="nx-card-head"><div><h2>Evolução das vendas</h2><p>Últimos 6 meses</p></div>' + (fin() ? '<div class="nx-seg">' + [['fat', 'Faturação'], ['mar', 'Margem'], ['n', 'Unidades']].map(function (x) { return '<button type="button" data-act="metrica" data-id="' + x[0] + '" aria-pressed="' + (metrica === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') + '</div><div id="pn-chart">' + chart() + '</div></section>' +
+      '<section class="nx-card"><div class="nx-card-head"><div><h2>Estado do stock</h2><p>Viaturas por situação</p></div><a class="nx-btn is-sm" href="#viaturas">Abrir</a></div>' + donut + '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><h3 style="margin-bottom:6px">Antiguidade</h3>' + aging + '</div></section></div>' +
+      '<div class="nx-grid c3"><section class="nx-card"><div class="nx-card-head"><h2>A precisar de atenção</h2>' + UI.badge(alertas.length + '', alertas.length ? 'warn' : 'ok') + '</div><div class="nx-list">' + App.alertsHtml(alertas.slice(0, 5)) + '</div></section>' +
+      '<section class="nx-card"><div class="nx-card-head"><h2>Próximos contactos</h2><a class="nx-btn is-sm" href="#leads">Leads</a></div><div class="nx-list">' + (agenda || UI.empty('Sem contactos agendados.')) + '</div></section>' +
+      '<section class="nx-card"><div class="nx-card-head"><h2>Equipa de vendas</h2></div><div class="nx-list">' + (equipa || UI.empty('Ainda sem vendas.')) + '</div></section></div>' +
+      '<section class="nx-card"><div class="nx-card-head"><h2>Últimas vendas</h2><a class="nx-btn is-sm" href="#vendas">Ver todas</a></div><div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Viatura</th><th>Cliente</th><th>Data</th><th class="r">Preço</th></tr></thead><tbody>' + ult + '</tbody></table></div></section>',
+      actions: { metrica: function (id, el) { metrica = id; Array.prototype.forEach.call(el.parentNode.children, function (b) { b.setAttribute('aria-pressed', b === el); }); document.getElementById('pn-chart').innerHTML = chart(); } } };
   } };
 
   /* ================= Viaturas ================= */
-  var vf = { q: '', estado: 'stock', comb: '' };
+  var vf = { q: '', estado: 'stock', comb: '', vista: 'grelha' };
   function viaturaFields(v) {
     return [
       { name: 'marca', label: 'Marca', required: true, half: true }, { name: 'modelo', label: 'Modelo', required: true, half: true },
       { name: 'versao', label: 'Versão', half: true }, { name: 'matricula', label: 'Matrícula', required: true, half: true, placeholder: 'AA-00-AA' },
       { name: 'ano', label: 'Ano', type: 'number', required: true, half: true, min: 1980 }, { name: 'km', label: 'Quilómetros', type: 'number', required: true, half: true, min: 0 },
+      { name: 'tipo', label: 'Carroçaria', type: 'select', options: L.TIPOS, half: true }, { name: 'cor', label: 'Cor', type: 'select', options: CORES, half: true },
       { name: 'combustivel', label: 'Combustível', type: 'select', options: COMB, half: true }, { name: 'caixa', label: 'Caixa', type: 'select', options: ['Manual', 'Automática'], half: true },
-      { name: 'cor', label: 'Cor', type: 'select', options: CORES, half: true }, { name: 'origem', label: 'Origem', type: 'select', options: ['Retoma', 'Particular', 'Leilão', 'Importação', 'Ex-renting'], half: true },
+      { name: 'cv', label: 'Potência (cv)', type: 'number', half: true, min: 0 }, { name: 'origem', label: 'Origem', type: 'select', options: ['Retoma', 'Particular', 'Leilão', 'Importação', 'Ex-renting'], half: true },
       { name: 'precoCompra', label: 'Preço de compra (€)', type: 'number', required: true, half: true, min: 0 }, { name: 'precoVenda', label: 'Preço de venda (€)', type: 'number', required: true, half: true, min: 0 },
       { name: 'regimeIva', label: 'Regime de IVA', type: 'select', options: [['margem', 'Regime da margem (2.ª mão)'], ['geral', 'Regime geral (IVA dedutível)']], half: true },
       { name: 'dataEntrada', label: 'Data de entrada', type: 'date', required: true, half: true },
@@ -756,35 +1040,41 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
     ];
   }
   function editViatura(v) {
-    UI.formModal({ title: v ? 'Editar viatura' : 'Nova viatura', fields: viaturaFields(v), values: v || { dataEntrada: U.today(), estado: 'preparacao', regimeIva: 'margem', ano: +U.today().slice(0, 4) - 5 }, onSubmit: function (val) {
+    UI.formModal({ title: v ? 'Editar viatura' : 'Nova viatura', fields: viaturaFields(v), values: v || { dataEntrada: U.today(), estado: 'preparacao', regimeIva: 'margem', tipo: 'hatch', ano: +U.today().slice(0, 4) - 5 }, onSubmit: function (val) {
       val.matricula = val.matricula.toUpperCase();
       if (v) { S.update('viaturas', v.id, val); UI.toast('Viatura atualizada'); App.refresh(); }
-      else { val.despesas = []; val.dataVenda = null; var n = S.insert('viaturas', val); UI.toast('Viatura adicionada ao stock'); App.go('viatura-' + n.id); }
+      else { val.despesas = []; val.equip = []; val.dataVenda = null; var n = S.insert('viaturas', val); UI.toast('Viatura adicionada ao stock'); App.go('viatura-' + n.id); }
     } });
   }
   R.viaturas = { render: function () {
     var hoje = U.today();
-    function rows() {
+    function lista() {
       var q = vf.q.toLowerCase(), list = S.list('viaturas').filter(function (v) {
         if (vf.estado === 'stock' ? !L.emStock(v) : vf.estado && v.estado !== vf.estado) return false;
         if (vf.comb && v.combustivel !== vf.comb) return false;
         return !q || (v.marca + ' ' + v.modelo + ' ' + v.versao + ' ' + v.matricula).toLowerCase().indexOf(q) >= 0;
       }).sort(function (a, b) { return a.dataEntrada < b.dataEntrada ? 1 : -1; });
-      if (!list.length) return '<tr><td colspan="9">' + UI.empty('Nenhuma viatura corresponde aos filtros.') + '</td></tr>';
-      return list.map(function (v) { var r = L.resultado(v), dias = L.diasStock(v, hoje);
-        return '<tr data-href="viatura-' + v.id + '"><td>' + vehCell(v) + '</td><td class="nx-num">' + v.ano + '<br><span class="nx-muted nx-small">' + U.num(v.km) + ' km</span></td><td>' + esc(v.combustivel) + '<br><span class="nx-muted nx-small">' + esc(v.caixa) + '</span></td><td>' + estadoBadge(v) + '</td><td class="r nx-num' + (L.emStock(v) && dias > 90 ? ' nx-late' : '') + '">' + dias + '</td><td class="r">' + money(v.precoVenda) + '</td>' +
-          (fin() ? '<td class="r">' + money(r.custo) + '</td><td class="r">' + money(r.liquida, true) + '<br><span class="nx-muted nx-small nx-num">' + U.pct(r.pct) + '</span></td>' : '') + '</tr>'; }).join('');
+      if (!list.length) return '<section class="nx-card">' + UI.empty('Nenhuma viatura corresponde aos filtros.') + '</section>';
+      if (vf.vista === 'grelha') return '<div class="nx-vgrid">' + list.map(function (v) { var r = L.resultado(v), dias = L.diasStock(v, hoje), velho = L.emStock(v) && dias > 90;
+        return '<article class="nx-vcard" data-href="viatura-' + v.id + '">' + UI.carStage(v, '', '<span class="nx-stage-tl">' + estadoBadge(v) + '</span><span class="nx-stage-tr nx-badge plain ' + (velho ? 'crit' : '') + '" data-tip="Dias em stock">' + dias + ' dias</span>') +
+          '<div class="nx-vcard-body"><div><h3>' + esc(L.nomeViatura(v)) + '</h3><span class="nx-muted nx-small">' + esc(v.versao) + ' · ' + esc(v.matricula) + '</span></div>' +
+          '<div class="nx-tags">' + UI.tag('calendario', v.ano) + UI.tag('velocimetro', U.num(v.km) + ' km') + UI.tag('combustivel', v.combustivel) + UI.tag('caixa', v.caixa) + '</div>' +
+          '<div class="nx-vcard-foot"><div><span class="nx-muted nx-small">Preço</span><div class="nx-vcard-price">' + U.eur(v.precoVenda) + '</div></div>' + (fin() ? '<div style="text-align:right"><span class="nx-muted nx-small">Margem líquida</span><div><b class="nx-num ' + (r.liquida >= 0 ? 'nx-pos' : 'nx-neg') + '">' + U.eur(r.liquida) + '</b> <span class="nx-muted nx-small nx-num">' + U.pct(r.pct) + '</span></div></div>' : '') + '</div></div></article>'; }).join('') + '</div>';
+      return '<section class="nx-card"><div class="nx-table-wrap flush"><table class="nx-table"><thead><tr><th>Viatura</th><th>Ano / km</th><th>Motorização</th><th>Estado</th><th class="r">Dias</th><th class="r">Preço</th>' + (fin() ? '<th class="r">Custo total</th><th class="r">Margem líq. est.</th>' : '') + '</tr></thead><tbody>' + list.map(function (v) { var r = L.resultado(v), dias = L.diasStock(v, hoje);
+        return '<tr data-href="viatura-' + v.id + '"><td>' + vehCell(v) + '</td><td class="nx-num">' + v.ano + '<br><span class="nx-muted nx-small">' + U.num(v.km) + ' km</span></td><td>' + esc(v.combustivel) + '<br><span class="nx-muted nx-small">' + esc(v.caixa) + '</span></td><td>' + estadoBadge(v) + '</td><td class="r nx-num' + (L.emStock(v) && dias > 90 ? ' nx-late' : '') + '">' + dias + '</td><td class="r"><b>' + money(v.precoVenda) + '</b></td>' +
+          (fin() ? '<td class="r">' + money(r.custo) + '</td><td class="r">' + money(r.liquida, true) + '<br><span class="nx-muted nx-small nx-num">' + U.pct(r.pct) + '</span></td>' : '') + '</tr>'; }).join('') + '</tbody></table></div></section>';
     }
-    return { title: 'Viaturas', html:
+    var n = S.list('viaturas').filter(L.emStock).length;
+    return { title: 'Viaturas', sub: n + ' viaturas em stock', html:
       '<div class="nx-spread"><div class="nx-toolbar" style="flex:1"><input class="nx-input" id="vf-q" type="search" placeholder="Procurar marca, modelo ou matrícula" value="' + esc(vf.q) + '" aria-label="Procurar">' +
       '<select class="nx-select" id="vf-estado" aria-label="Estado"><option value="stock">Em stock</option><option value="">Todas</option>' + Object.keys(L.ESTADOS).map(function (k) { return '<option value="' + k + '">' + L.ESTADOS[k][0] + '</option>'; }).join('') + '</select>' +
-      '<select class="nx-select" id="vf-comb" aria-label="Combustível"><option value="">Combustível</option>' + COMB.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select></div>' +
-      (fin() ? '<button class="nx-btn is-primary" data-act="nova">' + UI.icon('mais') + 'Nova viatura</button>' : '') + '</div>' +
-      '<section class="nx-card"><div class="nx-table-wrap" style="margin-top:-16px;border-top:0"><table class="nx-table"><thead><tr><th>Viatura</th><th>Ano / km</th><th>Motorização</th><th>Estado</th><th class="r">Dias</th><th class="r">Preço</th>' + (fin() ? '<th class="r">Custo total</th><th class="r">Margem líq. est.</th>' : '') + '</tr></thead><tbody id="vf-rows">' + rows() + '</tbody></table></div></section>',
-      actions: { nova: function () { editViatura(null); } },
+      '<select class="nx-select" id="vf-comb" aria-label="Combustível"><option value="">Combustível</option>' + COMB.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select>' +
+      '<div class="nx-seg" role="group" aria-label="Vista"><button type="button" data-act="vista" data-id="grelha" aria-pressed="' + (vf.vista === 'grelha') + '" aria-label="Vista em montra">' + UI.icon('grelha') + '</button><button type="button" data-act="vista" data-id="lista" aria-pressed="' + (vf.vista === 'lista') + '" aria-label="Vista em lista">' + UI.icon('lista') + '</button></div></div>' +
+      (fin() ? '<button class="nx-btn is-primary" data-act="nova">' + UI.icon('mais') + 'Nova viatura</button>' : '') + '</div><div id="vf-rows">' + lista() + '</div>',
+      actions: { nova: function () { editViatura(null); }, vista: function (id) { vf.vista = id; App.refresh(); } },
       mount: function (el) {
         el.querySelector('#vf-estado').value = vf.estado; el.querySelector('#vf-comb').value = vf.comb;
-        function upd() { vf.q = el.querySelector('#vf-q').value; vf.estado = el.querySelector('#vf-estado').value; vf.comb = el.querySelector('#vf-comb').value; el.querySelector('#vf-rows').innerHTML = rows(); }
+        function upd() { vf.q = el.querySelector('#vf-q').value; vf.estado = el.querySelector('#vf-estado').value; vf.comb = el.querySelector('#vf-comb').value; el.querySelector('#vf-rows').innerHTML = lista(); }
         el.querySelector('.nx-toolbar').addEventListener('input', upd);
       } };
   } };
@@ -811,36 +1101,52 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
 
   R.viatura = { fallback: 'viaturas', render: function (id) {
     var v = S.get('viaturas', id); if (!v) return null;
-    var hoje = U.today(), r = L.resultado(v), venda = S.list('vendas').find(function (s) { return s.viaturaId === id; });
-    var leads = S.list('leads').filter(function (l) { return l.viaturaId === id; });
+    var hoje = U.today(), dias = L.diasStock(v, hoje), venda = S.list('vendas').find(function (s) { return s.viaturaId === id; });
+    var leads = S.list('leads').filter(function (l) { return l.viaturaId === id; }), preco0 = venda ? venda.precoFinal : v.precoVenda;
+    function spec(icon, dt, dd) { return '<div>' + UI.icon(icon) + '<span><dt>' + dt + '</dt><dd class="nx-num">' + esc(dd) + '</dd></span></div>'; }
+    function finBox(preco) { var x = L.resultado(v, preco), d = L.despesas(v), m = Math.max(0, x.liquida);
+      return '<div class="nx-stack" style="margin-bottom:10px"><span style="flex-grow:' + v.precoCompra + ';background:color-mix(in srgb, var(--muted) 55%, var(--surface))" data-tip="Compra: ' + U.eur(v.precoCompra) + '"></span><span style="flex-grow:' + d + ';background:var(--warn)" data-tip="Despesas: ' + U.eur(d) + '"></span><span style="flex-grow:' + Math.max(0, x.iva) + ';background:var(--violet)" data-tip="IVA estimado: ' + U.eur(x.iva) + '"></span><span style="flex-grow:' + m + ';background:var(--ok)" data-tip="Margem líquida: ' + U.eur(x.liquida) + '"></span></div>' +
+        '<div class="nx-legend" style="margin-bottom:14px"><span><i style="background:color-mix(in srgb, var(--muted) 55%, var(--surface))"></i>Compra</span><span><i style="background:var(--warn)"></i>Despesas</span><span><i style="background:var(--violet)"></i>IVA</span><span><i style="background:var(--ok)"></i>Margem</span></div>' +
+        '<div class="nx-fin"><div><span>Preço de venda</span>' + money(x.preco) + '</div><div><span>Preço de compra</span>' + money(-v.precoCompra) + '</div><div><span>Despesas de preparação</span>' + money(-d) + '</div><div><span>Margem bruta</span>' + money(x.bruta, true) + '</div><div><span>IVA estimado a entregar</span>' + money(-x.iva) + '</div><div class="total"><span>Margem líquida <span class="nx-muted nx-small">(' + U.pct(x.pct) + ')</span></span>' + money(x.liquida, true) + '</div></div>'; }
     var finHtml = '';
     if (fin()) {
-      var desp = (v.despesas || []).map(function (d) { return '<tr><td>' + esc(d.tipo) + '</td><td>' + esc(d.descricao) + '</td><td class="nx-num">' + U.fmtDate(d.data) + '</td><td class="r">' + money(d.valor) + '</td><td class="r"><button class="nx-btn is-ghost is-sm" data-act="rmDesp" data-id="' + d.id + '" aria-label="Remover despesa">' + UI.icon('lixo') + '</button></td></tr>'; }).join('');
-      finHtml = '<div class="nx-grid c2"><section class="nx-card"><div class="nx-card-head"><h2>Rentabilidade</h2>' + UI.badge(v.regimeIva === 'geral' ? 'Regime geral' : 'Regime da margem', 'info') + '</div>' +
-        (L.emStock(v) ? '<div class="nx-field" style="margin-bottom:12px"><label for="sim-preco">Simular preço negociado (€)</label><input class="nx-input nx-num" id="sim-preco" type="number" step="50" value="' + v.precoVenda + '"><span class="hint">Preço mínimo sem prejuízo: <b class="nx-num">' + U.eur(L.precoMinimo(v, 0)) + '</b></span></div>' : '') +
-        '<div class="nx-fin" id="fin-box"></div><p class="nx-note" style="margin-top:12px">Estimativa de gestão com IVA a 23 %. Não substitui o apuramento do contabilista certificado.</p></section>' +
-        '<section class="nx-card"><div class="nx-card-head"><h2>Custos de preparação</h2><button class="nx-btn is-sm" data-act="addDesp">' + UI.icon('mais') + 'Despesa</button></div><div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Tipo</th><th>Descrição</th><th>Data</th><th class="r">Valor</th><th></th></tr></thead><tbody>' + (desp || '<tr><td colspan="5">' + UI.empty('Sem despesas registadas.') + '</td></tr>') + '</tbody><tfoot><tr><td colspan="3">Total de despesas</td><td class="r">' + money(L.despesas(v)) + '</td><td></td></tr></tfoot></table></div></section></div>';
+      var desp = (v.despesas || []).map(function (d) { return '<tr><td>' + UI.badge(d.tipo, 'plain') + '</td><td>' + esc(d.descricao) + '</td><td class="nx-num nx-muted">' + U.fmtDate(d.data) + '</td><td class="r">' + money(d.valor) + '</td><td class="r"><button class="nx-btn is-ghost is-sm" data-act="rmDesp" data-id="' + d.id + '" aria-label="Remover despesa">' + UI.icon('lixo') + '</button></td></tr>'; }).join('');
+      var lo = Math.floor(v.precoCompra * 0.9 / 50) * 50, hi = Math.ceil(v.precoVenda * 1.06 / 50) * 50;
+      finHtml = '<div class="nx-grid c2"><section class="nx-card"><div class="nx-card-head"><div><h2>Rentabilidade</h2><p>Quanto sobra depois de custos e IVA</p></div>' + UI.badge(v.regimeIva === 'geral' ? 'Regime geral' : 'Regime da margem', 'info') + '</div>' +
+        (L.emStock(v) ? '<div class="nx-field" style="margin-bottom:16px"><div class="nx-spread"><label for="sim-preco">Simular preço negociado</label><span class="hint">Mínimo sem prejuízo: <b class="nx-num">' + U.eur(L.precoMinimo(v, 0)) + '</b></span></div><div class="nx-row" style="flex-wrap:nowrap"><input class="nx-range" id="sim-range" type="range" min="' + lo + '" max="' + hi + '" step="50" value="' + v.precoVenda + '" aria-label="Preço negociado"><input class="nx-input nx-num" id="sim-preco" type="number" step="50" value="' + v.precoVenda + '" style="width:120px;font-weight:700"></div></div>' : '') +
+        '<div id="fin-box"></div><p class="nx-note" style="margin-top:14px">Estimativa de gestão com IVA a 23 %. Não substitui o apuramento do contabilista certificado.</p></section>' +
+        '<section class="nx-card"><div class="nx-card-head"><div><h2>Custos de preparação</h2><p>Tudo o que foi gasto para pôr a viatura à venda</p></div><button class="nx-btn is-sm" data-act="addDesp">' + UI.icon('mais') + 'Despesa</button></div><div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Tipo</th><th>Descrição</th><th>Data</th><th class="r">Valor</th><th></th></tr></thead><tbody>' + (desp || '<tr><td colspan="5">' + UI.empty('Sem despesas registadas.') + '</td></tr>') + '</tbody><tfoot><tr><td colspan="3">Total de despesas</td><td class="r">' + money(L.despesas(v)) + '</td><td></td></tr></tfoot></table></div></section></div>';
     }
-    function finBox(preco) { var x = L.resultado(v, preco);
-      return '<div><span>Preço de venda</span>' + money(x.preco) + '</div><div><span>Preço de compra</span>' + money(-v.precoCompra) + '</div><div><span>Despesas de preparação</span>' + money(-L.despesas(v)) + '</div><div><span>Margem bruta</span>' + money(x.bruta, true) + '</div><div><span>IVA estimado a entregar</span>' + money(-x.iva) + '</div><div class="total"><span>Margem líquida <span class="nx-muted nx-small">(' + U.pct(x.pct) + ')</span></span>' + money(x.liquida, true) + '</div>'; }
-    return { title: L.nomeViatura(v), html:
+    var tl = [['Entrada em stock', U.fmtDate(v.dataEntrada) + ' · ' + v.origem]].concat((v.despesas || []).slice().sort(function (a, b) { return a.data < b.data ? -1 : 1; }).map(function (d) { return [d.descricao, U.fmtDate(d.data) + ' · ' + d.tipo + (fin() ? ' · ' + U.eur(d.valor) : '')]; }));
+    if (v.estado === 'reservado') tl.push(['Reservada', 'A aguardar conclusão da venda']);
+    if (venda) tl.push(['Vendida', U.fmtDate(venda.data) + ' · ' + venda.pagamento]);
+    return { title: L.nomeViatura(v), sub: v.versao + ' · ' + v.matricula, html:
       '<div class="nx-spread"><a class="nx-btn is-ghost" href="#viaturas">' + UI.icon('voltar') + 'Viaturas</a><div class="nx-row">' +
-      (venda ? '<a class="nx-btn" href="#venda-' + venda.id + '">' + UI.icon('vendas') + 'Ver venda</a>' : '<button class="nx-btn is-primary" data-act="vender">' + UI.icon('vendas') + 'Registar venda</button>') +
-      (fin() ? '<button class="nx-btn" data-act="editar">' + UI.icon('editar') + 'Editar</button>' : '') + '</div></div>' +
-      '<section class="nx-card"><div class="nx-row" style="align-items:flex-start;gap:20px"><div style="flex:1 1 220px;max-width:300px">' + UI.carThumb(v.cor, true) + '</div><div style="flex:2 1 320px;display:flex;flex-direction:column;gap:14px"><div class="nx-spread"><div><h2 style="font-size:19px">' + esc(L.nomeViatura(v)) + '</h2><span class="nx-muted">' + esc(v.versao) + '</span></div><div style="text-align:right"><div class="nx-kpi-value">' + U.eur(v.precoVenda) + '</div>' + estadoBadge(v) + '</div></div>' +
-      '<dl class="nx-dl"><div><dt>Matrícula</dt><dd class="nx-num">' + esc(v.matricula) + '</dd></div><div><dt>Ano</dt><dd class="nx-num">' + (v.mes ? String(v.mes).padStart(2, '0') + '/' : '') + v.ano + '</dd></div><div><dt>Quilómetros</dt><dd class="nx-num">' + U.num(v.km) + ' km</dd></div><div><dt>Combustível</dt><dd>' + esc(v.combustivel) + '</dd></div><div><dt>Caixa</dt><dd>' + esc(v.caixa) + '</dd></div><div><dt>Cor</dt><dd>' + esc(v.cor) + '</dd></div><div><dt>Origem</dt><dd>' + esc(v.origem) + '</dd></div><div><dt>Entrada</dt><dd class="nx-num">' + U.fmtDate(v.dataEntrada) + '</dd></div><div><dt>Dias em stock</dt><dd class="nx-num">' + L.diasStock(v, hoje) + '</dd></div><div><dt>Inspeção até</dt><dd class="nx-num">' + U.fmtDate(v.inspecaoAte) + '</dd></div></dl>' +
-      (v.notas ? '<p class="nx-note">' + esc(v.notas) + '</p>' : '') + '</div></div></section>' + finHtml +
-      '<section class="nx-card"><div class="nx-card-head"><h2>Interessados nesta viatura</h2><a class="nx-btn is-sm" href="#leads">Ver leads</a></div>' + (leads.length ? '<div class="nx-list">' + leads.map(function (l) { var f = L.FASES.find(function (x) { return x[0] === l.fase; }); return '<div class="nx-spread"><span><b>' + esc(l.nome) + '</b> <span class="nx-muted nx-small">· ' + esc(l.origem) + ' · ' + esc(l.telefone) + '</span></span>' + UI.badge(f[1], l.fase === 'ganho' ? 'ok' : l.fase === 'perdido' ? 'crit' : 'info') + '</div>'; }).join('') + '</div>' : UI.empty('Ainda sem interessados registados.')) + '</section>',
+      (fin() ? '<button class="nx-btn" data-act="editar">' + UI.icon('editar') + 'Editar</button>' : '') +
+      (venda ? '<a class="nx-btn is-primary" href="#venda-' + venda.id + '">' + UI.icon('vendas') + 'Ver venda</a>' : '<button class="nx-btn is-primary" data-act="vender">' + UI.icon('vendas') + 'Registar venda</button>') + '</div></div>' +
+      '<div class="nx-grid c2">' + UI.carStage(v, 'hero', '<span class="nx-stage-tl">' + estadoBadge(v) + '</span><span class="nx-stage-tr nx-badge plain' + (L.emStock(v) && dias > 90 ? ' crit' : '') + '">' + dias + ' dias em stock</span>' + (fin() ? '<span class="nx-stage-br nx-noprint"><label class="nx-btn is-sm" for="foto-input">' + UI.icon('mais') + (v.foto ? 'Trocar fotografia' : 'Fotografia') + '</label>' + (v.foto ? '<button class="nx-btn is-sm" data-act="rmFoto" aria-label="Remover fotografia">' + UI.icon('lixo') + '</button>' : '') + '<input type="file" id="foto-input" accept="image/*" hidden></span>' : '')) +
+      '<section class="nx-card" style="display:flex;flex-direction:column;gap:16px"><div class="nx-spread" style="align-items:flex-start"><div><h2 style="font-size:22px">' + esc(L.nomeViatura(v)) + '</h2><span class="nx-muted">' + esc(v.versao) + '</span></div><div style="text-align:right"><span class="nx-muted nx-small">Preço de venda</span><div class="nx-kpi-value">' + U.eur(v.precoVenda) + '</div></div></div>' +
+      '<dl class="nx-dl">' + spec('etiqueta', 'Matrícula', v.matricula) + spec('calendario', 'Registo', (v.mes ? String(v.mes).padStart(2, '0') + '/' : '') + v.ano) + spec('velocimetro', 'Quilómetros', U.num(v.km) + ' km') + spec('combustivel', 'Combustível', v.combustivel) + spec('caixa', 'Caixa', v.caixa) + spec('raio', 'Potência', v.cv ? v.cv + ' cv' : '—') + spec('gota', 'Cor', v.cor) + spec('escudo', 'Inspeção até', U.fmtDate(v.inspecaoAte)) + '</dl>' +
+      (v.equip && v.equip.length ? '<div><h3 style="margin-bottom:8px">Equipamento</h3><div class="nx-tags">' + v.equip.map(function (e) { return UI.tag('certo', e); }).join('') + '</div></div>' : '') +
+      (v.notas ? '<p class="nx-note">' + esc(v.notas) + '</p>' : '') + '</section></div>' + finHtml +
+      '<div class="nx-grid c3"><section class="nx-card"><div class="nx-card-head"><div><h2>Simulador de financiamento</h2><p>Para responder ao cliente na hora</p></div>' + UI.icon('calculadora') + '</div><div class="nx-form"><div class="nx-field half"><label for="fi-entrada">Entrada (€)</label><input class="nx-input nx-num" id="fi-entrada" type="number" step="100" min="0" value="' + Math.round(preco0 * 0.2 / 100) * 100 + '"></div><div class="nx-field half"><label for="fi-prazo">Prazo</label><select class="nx-select" id="fi-prazo">' + [24, 36, 48, 60, 72, 84, 96, 120].map(function (m) { return '<option value="' + m + '"' + (m === 84 ? ' selected' : '') + '>' + m + ' meses</option>'; }).join('') + '</select></div><div class="nx-field"><label for="fi-tan">TAN (%)</label><input class="nx-input nx-num" id="fi-tan" type="number" step="0.1" min="0" value="8.9"></div></div><div id="fi-out" style="margin-top:14px"></div><p class="nx-note" style="margin-top:12px">Simulação indicativa, sem comissões nem seguros. Não constitui proposta de crédito.</p></section>' +
+      '<section class="nx-card"><div class="nx-card-head"><h2>Histórico</h2></div><div class="nx-timeline">' + tl.map(function (t) { return '<div><span><b>' + esc(t[0]) + '</b><span class="nx-muted nx-small">' + esc(t[1]) + '</span></span></div>'; }).join('') + '</div></section>' +
+      '<section class="nx-card"><div class="nx-card-head"><h2>Interessados</h2><a class="nx-btn is-sm" href="#leads">Ver leads</a></div>' + (leads.length ? '<div class="nx-list">' + leads.map(function (l) { var f = L.FASES.find(function (x) { return x[0] === l.fase; }); return '<div class="nx-spread" style="flex-wrap:nowrap">' + person(l.nome, l.origem + ' · ' + l.telefone) + UI.badge(f[1], l.fase === 'ganho' ? 'ok' : l.fase === 'perdido' ? 'crit' : 'info') + '</div>'; }).join('') + '</div>' : UI.empty('Ainda sem interessados registados.')) + '</section></div>',
       actions: {
         editar: function () { editViatura(v); },
+        rmFoto: function () { S.update('viaturas', v.id, { foto: null }); App.refresh(); },
         vender: function () { registarVenda(v); },
         addDesp: function () { UI.formModal({ title: 'Nova despesa', fields: [{ name: 'tipo', label: 'Tipo', type: 'select', options: ['Preparação', 'Mecânica', 'Chapa e pintura', 'Legalização', 'Transporte', 'Outro'], half: true }, { name: 'valor', label: 'Valor (€)', type: 'number', required: true, half: true, min: 0, step: '0.01' }, { name: 'descricao', label: 'Descrição', required: true }, { name: 'data', label: 'Data', type: 'date', required: true, half: true }], values: { data: U.today() }, onSubmit: function (d) { d.id = 'd' + Date.now().toString(36); S.update('viaturas', v.id, { despesas: (v.despesas || []).concat([d]) }); UI.toast('Despesa registada'); App.refresh(); } }); },
         rmDesp: function (did) { S.update('viaturas', v.id, { despesas: v.despesas.filter(function (d) { return d.id !== did; }) }); UI.toast('Despesa removida'); App.refresh(); }
       },
       mount: function (el) {
-        var box = el.querySelector('#fin-box'); if (!box) return;
-        box.innerHTML = finBox(venda ? venda.precoFinal : v.precoVenda);
-        var sim = el.querySelector('#sim-preco'); if (sim) sim.addEventListener('input', function () { box.innerHTML = finBox(+sim.value || 0); });
+        var ft = el.querySelector('#foto-input'); if (ft) ft.addEventListener('change', function () { if (ft.files[0]) UI.readPhoto(ft.files[0], function (url) { S.update('viaturas', v.id, { foto: url }); UI.toast('Fotografia atualizada'); App.refresh(); }); });
+        var box = el.querySelector('#fin-box'), sim = el.querySelector('#sim-preco'), rg = el.querySelector('#sim-range');
+        if (box) box.innerHTML = finBox(preco0);
+        if (sim) { sim.addEventListener('input', function () { rg.value = sim.value; box.innerHTML = finBox(+sim.value || 0); }); rg.addEventListener('input', function () { sim.value = rg.value; box.innerHTML = finBox(+rg.value); }); }
+        function fi() { var ent = +el.querySelector('#fi-entrada').value || 0, n = +el.querySelector('#fi-prazo').value, cap = Math.max(0, preco0 - ent), p = L.prestacao(cap, +el.querySelector('#fi-tan').value || 0, n);
+          el.querySelector('#fi-out').innerHTML = '<div class="nx-spread" style="background:var(--brand-soft);border-radius:12px;padding:12px 14px"><span>Prestação mensal</span><b class="nx-num" style="font:700 22px var(--font-display);color:var(--brand-ink)">' + p.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' }) + '</b></div><div class="nx-fin nx-small" style="margin-top:10px"><div><span class="nx-muted">Montante financiado</span>' + money(cap) + '</div><div><span class="nx-muted">Total das prestações</span>' + money(p * n) + '</div></div>'; }
+        el.querySelector('.nx-form').addEventListener('input', fi); fi();
       } };
   } };
 
@@ -859,17 +1165,19 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
       UI.toast(l ? 'Lead atualizado' : 'Lead criado'); App.refresh();
     } });
   }
+  var COR_FASE = { novo: 'var(--info)', contactado: 'var(--violet)', testdrive: 'var(--warn)', proposta: 'var(--brand)', ganho: 'var(--ok)', perdido: 'var(--crit)' };
   R.leads = { render: function () {
-    var hoje = U.today(), leads = S.list('leads'), vm = byId(S.list('viaturas'));
+    var hoje = U.today(), leads = S.list('leads'), vm = byId(S.list('viaturas')), ativos = leads.filter(function (l) { return L.FASES_ATIVAS.indexOf(l.fase) >= 0; });
     var cols = L.FASES.map(function (f) {
-      var items = leads.filter(function (l) { return l.fase === f[0]; });
-      return '<div class="nx-col" data-fase="' + f[0] + '"><div class="nx-col-head"><span>' + f[1] + '</span><span class="nx-badge">' + items.length + '</span></div>' + items.map(function (l) { var v = vm[l.viaturaId], late = l.proximaData && l.proximaData < hoje && L.FASES_ATIVAS.indexOf(l.fase) >= 0;
-        return '<article class="nx-lead" draggable="true" data-lead="' + l.id + '"><div class="nx-spread"><b>' + esc(l.nome) + '</b><button class="nx-btn is-ghost is-sm" data-act="editar" data-id="' + l.id + '" aria-label="Editar lead">' + UI.icon('editar') + '</button></div><span class="nx-small">' + esc(v ? L.nomeViatura(v) : 'Viatura removida') + (v ? ' · <span class="nx-num">' + U.eur(v.precoVenda) + '</span>' : '') + '</span><span class="nx-muted nx-small">' + esc(l.origem) + ' · ' + esc(userName(l.vendedorId)) + '</span>' +
-          (l.proximaAcao ? '<span class="nx-small' + (late ? ' nx-late' : '') + '">' + esc(l.proximaAcao) + ' · ' + U.fmtDate(l.proximaData) + (late ? ' (em atraso)' : '') + '</span>' : '') +
-          '<select class="nx-select" data-move="' + l.id + '" aria-label="Mover para fase">' + L.FASES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === l.fase ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></article>'; }).join('') + '</div>';
+      var items = leads.filter(function (l) { return l.fase === f[0]; }), valor = U.sum(items, function (l) { return vm[l.viaturaId] ? vm[l.viaturaId].precoVenda : 0; });
+      return '<div class="nx-col" data-fase="' + f[0] + '"><div class="nx-col-head"><b><i style="--c:' + COR_FASE[f[0]] + '"></i>' + f[1] + ' <span class="nx-muted">' + items.length + '</span></b><span class="nx-small nx-muted nx-num">' + (items.length ? kEur(valor) : '') + '</span></div>' + items.map(function (l) { var v = vm[l.viaturaId], late = l.proximaData && l.proximaData < hoje && L.FASES_ATIVAS.indexOf(l.fase) >= 0;
+        return '<article class="nx-lead" draggable="true" data-lead="' + l.id + '"><div class="nx-spread" style="flex-wrap:nowrap">' + person(l.nome, l.origem) + '<button class="nx-btn is-ghost is-sm" data-act="editar" data-id="' + l.id + '" aria-label="Editar lead">' + UI.icon('editar') + '</button></div>' +
+          (v ? '<div class="nx-lead-car">' + UI.carStage(v, 'thumb') + '<span><b>' + esc(L.nomeViatura(v)) + '</b><br><span class="nx-muted nx-num">' + U.eur(v.precoVenda) + '</span></span></div>' : '<span class="nx-small nx-muted">Viatura removida</span>') +
+          (l.proximaAcao ? '<div class="nx-next' + (late ? ' nx-late' : '') + '">' + UI.icon('relogio') + '<span>' + esc(l.proximaAcao) + ' · ' + quando(l.proximaData, hoje) + (late ? ' (em atraso)' : '') + '</span></div>' : '') +
+          '<div class="nx-spread" style="flex-wrap:nowrap">' + UI.avatar(userName(l.vendedorId), 'sm') + '<select class="nx-select" data-move="' + l.id + '" aria-label="Mover para fase">' + L.FASES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === l.fase ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div></article>'; }).join('') + '</div>';
     }).join('');
     function move(id, fase) { S.update('leads', id, { fase: fase }); App.refresh(); }
-    return { title: 'Leads', html:
+    return { title: 'Leads', sub: ativos.length + ' oportunidades em curso', html:
       '<div class="nx-spread"><p class="nx-muted">Arraste um cartão para mudar de fase, ou use o seletor em cada cartão.</p><button class="nx-btn is-primary" data-act="novo">' + UI.icon('mais') + 'Novo lead</button></div><div class="nx-kanban">' + cols + '</div>',
       actions: { novo: function () { editLead(null); }, editar: function (id) { editLead(S.get('leads', id)); } },
       mount: function (el) {
@@ -885,19 +1193,23 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   R.vendas = { render: function () {
     var vendas = S.list('vendas').sort(function (a, b) { return a.data < b.data ? 1 : -1; }), vm = byId(S.list('viaturas')), cm = byId(S.list('clientes')), tot = 0, totM = 0;
     var rows = vendas.map(function (s) { var v = vm[s.viaturaId], c = cm[s.clienteId], m = v ? L.resultado(v, s.precoFinal).liquida : 0; tot += s.precoFinal; totM += m;
-      return '<tr data-href="venda-' + s.id + '"><td class="nx-num">' + U.fmtDate(s.data) + '</td><td>' + (v ? vehCell(v) : '—') + '</td><td>' + esc(c ? c.nome : '—') + '</td><td>' + esc(userName(s.vendedorId)) + '</td><td>' + esc(s.pagamento) + '</td><td class="nx-num">' + U.fmtDate(L.garantiaAte(s)) + '</td><td class="r">' + money(s.precoFinal) + '</td>' + (fin() ? '<td class="r">' + money(m, true) + '</td>' : '') + '</tr>'; }).join('');
-    return { title: 'Vendas', html: '<section class="nx-card"><div class="nx-card-head"><h2>' + vendas.length + ' vendas registadas</h2><span class="nx-muted nx-small">Para registar uma venda, abra a viatura e escolha «Registar venda».</span></div><div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Data</th><th>Viatura</th><th>Cliente</th><th>Vendedor</th><th>Pagamento</th><th>Garantia até</th><th class="r">Preço final</th>' + (fin() ? '<th class="r">Margem líq.</th>' : '') + '</tr></thead><tbody>' + (rows || '<tr><td colspan="8">' + UI.empty('Ainda sem vendas.') + '</td></tr>') + '</tbody><tfoot><tr><td colspan="6">Total</td><td class="r">' + money(tot) + '</td>' + (fin() ? '<td class="r">' + money(totM, true) + '</td>' : '') + '</tr></tfoot></table></div></section>' };
+      return '<tr data-href="venda-' + s.id + '"><td>' + (v ? vehCell(v) : '—') + '</td><td>' + person(c ? c.nome : '—', userName(s.vendedorId) !== '—' ? 'Vendido por ' + userName(s.vendedorId) : '') + '</td><td class="nx-num">' + U.fmtDate(s.data) + '</td><td>' + UI.badge(s.pagamento, 'plain') + '</td><td class="nx-num nx-muted">' + U.fmtDate(L.garantiaAte(s)) + '</td><td class="r"><b>' + money(s.precoFinal) + '</b></td>' + (fin() ? '<td class="r">' + money(m, true) + '</td>' : '') + '</tr>'; }).join('');
+    var n = vendas.length || 1, kp = [UI.kpi({ icon: 'vendas', tone: 'ok', label: 'Vendas registadas', value: vendas.length, count: vendas.length, sub: 'Últimos 6 meses' })];
+    if (fin()) kp.push(UI.kpi({ icon: 'euro', label: 'Faturação', value: U.eur(tot), count: tot, fmt: 'eur', sub: 'IVA incluído' }));
+    kp.push(UI.kpi({ icon: 'etiqueta', tone: 'info', label: 'Preço médio', value: U.eur(tot / n), count: tot / n, fmt: 'eur', sub: 'Por viatura vendida' }));
+    if (fin()) kp.push(UI.kpi({ icon: 'tendencia', tone: 'violet', label: 'Margem líquida média', value: U.eur(totM / n), count: totM / n, fmt: 'eur', sub: tot ? U.pct(totM / tot) + ' da faturação' : '' }));
+    return { title: 'Vendas', sub: 'Para registar uma venda, abra a viatura', html: '<div class="nx-grid kpis n4">' + kp.join('') + '</div><section class="nx-card"><div class="nx-table-wrap flush"><table class="nx-table"><thead><tr><th>Viatura</th><th>Cliente</th><th>Data</th><th>Pagamento</th><th>Garantia até</th><th class="r">Preço final</th>' + (fin() ? '<th class="r">Margem líq.</th>' : '') + '</tr></thead><tbody>' + (rows || '<tr><td colspan="7">' + UI.empty('Ainda sem vendas.') + '</td></tr>') + '</tbody><tfoot><tr><td colspan="5">Total</td><td class="r">' + money(tot) + '</td>' + (fin() ? '<td class="r">' + money(totM, true) + '</td>' : '') + '</tr></tfoot></table></div></section>' };
   } };
 
   R.venda = { fallback: 'vendas', render: function (id) {
     var s = S.get('vendas', id); if (!s) return null;
     var v = S.get('viaturas', s.viaturaId) || {}, c = S.get('clientes', s.clienteId) || {}, e = S.settings();
-    return { title: 'Resumo de venda', html:
+    return { title: 'Resumo de venda', sub: 'Documento interno', html:
       '<div class="nx-spread nx-noprint"><a class="nx-btn is-ghost" href="#vendas">' + UI.icon('voltar') + 'Vendas</a>' + (App.embedded ? '<span class="nx-muted nx-small">Impressão e PDF disponíveis na versão instalada.</span>' : '<button class="nx-btn is-primary" data-act="imprimir">' + UI.icon('imprimir') + 'Imprimir ou guardar PDF</button>') + '</div>' +
       '<article class="nx-doc"><div class="nx-doc-head"><div class="nx-row">' + App.logoHtml(e) + '<div><b style="font-size:16px">' + esc(e.nome) + '</b><div class="nx-muted nx-small">' + esc(e.morada || '') + '<br>NIF ' + esc(e.nif || '') + ' · ' + esc(e.telefone || '') + ' · ' + esc(e.email || '') + '</div></div></div><div style="text-align:right"><h2>Resumo de venda</h2><div class="nx-muted nx-small nx-num">N.º ' + esc(s.id.toUpperCase()) + ' · ' + U.fmtDate(s.data) + '</div></div></div>' +
       '<div class="nx-grid c2"><div><h3>Comprador</h3><p>' + esc(c.nome || '—') + '<br><span class="nx-muted">' + esc(c.telefone || '') + (c.email ? ' · ' + esc(c.email) : '') + '</span></p></div><div><h3>Vendedor</h3><p>' + esc(userName(s.vendedorId)) + '</p></div></div>' +
       '<div><h3>Viatura</h3><table><tbody><tr><td>Marca e modelo</td><td class="r"><b>' + esc((v.marca || '') + ' ' + (v.modelo || '') + ' ' + (v.versao || '')) + '</b></td></tr><tr><td>Matrícula</td><td class="r nx-num">' + esc(v.matricula || '—') + '</td></tr><tr><td>Ano · quilómetros</td><td class="r nx-num">' + (v.ano || '—') + ' · ' + U.num(v.km) + ' km</td></tr><tr><td>Combustível · caixa</td><td class="r">' + esc(v.combustivel || '') + ' · ' + esc(v.caixa || '') + '</td></tr></tbody></table></div>' +
-      '<div><h3>Condições</h3><table><tbody><tr><td>Forma de pagamento</td><td class="r">' + esc(s.pagamento) + '</td></tr><tr><td>Garantia</td><td class="r">' + s.garantiaMeses + ' meses, até ' + U.fmtDate(L.garantiaAte(s)) + '</td></tr><tr><td><b>Preço final (IVA incluído)</b></td><td class="r nx-num"><b style="font-size:17px">' + U.eur(s.precoFinal) + '</b></td></tr></tbody></table></div>' +
+      '<div><h3>Condições</h3><table><tbody><tr><td>Forma de pagamento</td><td class="r">' + esc(s.pagamento) + '</td></tr><tr><td>Garantia</td><td class="r">' + s.garantiaMeses + ' meses, até ' + U.fmtDate(L.garantiaAte(s)) + '</td></tr></tbody></table></div><div class="nx-doc-total"><span>Preço final (IVA incluído)</span><span class="nx-num">' + U.eur(s.precoFinal) + '</span></div>' +
       '<div class="nx-sign"><div>O vendedor</div><div>O comprador</div></div>' +
       '<p class="nx-muted nx-small">Documento interno sem valor fiscal. A fatura é emitida em programa de faturação certificado pela Autoridade Tributária.</p></article>',
       actions: { imprimir: function () { window.print(); } } };
@@ -908,34 +1220,27 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
     UI.formModal({ title: c ? 'Editar cliente' : 'Novo cliente', fields: [{ name: 'nome', label: 'Nome', required: true }, { name: 'telefone', label: 'Telefone', half: true }, { name: 'email', label: 'E-mail', type: 'email', half: true }, { name: 'localidade', label: 'Localidade', half: true }, { name: 'consentimento', label: 'Autoriza contactos de marketing (RGPD)', type: 'checkbox' }], values: c, onSubmit: function (val) { if (c) S.update('clientes', c.id, val); else S.insert('clientes', val); UI.toast(c ? 'Cliente atualizado' : 'Cliente criado'); App.refresh(); } });
   }
   R.clientes = { render: function () {
-    var vendas = S.list('vendas'), vm = byId(S.list('viaturas'));
-    var rows = S.list('clientes').sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt'); }).map(function (c) { var comp = vendas.filter(function (s) { return s.clienteId === c.id; });
-      return '<tr><td><b>' + esc(c.nome) + '</b></td><td class="nx-num">' + esc(c.telefone || '—') + '<br><span class="nx-muted nx-small">' + esc(c.email || '') + '</span></td><td>' + esc(c.localidade || '—') + '</td><td>' + (comp.map(function (s) { return '<a href="#venda-' + s.id + '">' + esc(vm[s.viaturaId] ? L.nomeViatura(vm[s.viaturaId]) : 'Venda') + '</a>'; }).join(', ') || '<span class="nx-muted">—</span>') + '</td><td>' + UI.badge(c.consentimento ? 'Autorizado' : 'Sem autorização', c.consentimento ? 'ok' : '') + '</td><td class="r"><button class="nx-btn is-ghost is-sm" data-act="editar" data-id="' + c.id + '" aria-label="Editar cliente">' + UI.icon('editar') + '</button></td></tr>'; }).join('');
-    return { title: 'Clientes', html: '<div class="nx-spread"><p class="nx-muted">Histórico de compras e autorização de contacto de cada cliente.</p><button class="nx-btn is-primary" data-act="novo">' + UI.icon('mais') + 'Novo cliente</button></div><section class="nx-card"><div class="nx-table-wrap" style="margin-top:-16px;border-top:0"><table class="nx-table"><thead><tr><th>Nome</th><th>Contacto</th><th>Localidade</th><th>Compras</th><th>Marketing</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="6">' + UI.empty('Ainda sem clientes.') + '</td></tr>') + '</tbody></table></div></section>',
+    var vendas = S.list('vendas'), vm = byId(S.list('viaturas')), cl = S.list('clientes');
+    var rows = cl.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt'); }).map(function (c) { var comp = vendas.filter(function (s) { return s.clienteId === c.id; });
+      return '<tr><td>' + person(c.nome, c.localidade) + '</td><td class="nx-num">' + esc(c.telefone || '—') + '<br><span class="nx-muted nx-small">' + esc(c.email || '') + '</span></td><td>' + (comp.map(function (s) { return '<a class="nx-tag" style="text-decoration:none" href="#venda-' + s.id + '">' + UI.icon('carro') + esc(vm[s.viaturaId] ? L.nomeViatura(vm[s.viaturaId]) : 'Venda') + '</a>'; }).join(' ') || '<span class="nx-muted">—</span>') + '</td><td>' + UI.badge(c.consentimento ? 'Autorizado' : 'Sem autorização', c.consentimento ? 'ok' : '') + '</td><td class="r"><button class="nx-btn is-ghost is-sm" data-act="editar" data-id="' + c.id + '" aria-label="Editar cliente">' + UI.icon('editar') + '</button></td></tr>'; }).join('');
+    return { title: 'Clientes', sub: cl.length + ' clientes', html: '<div class="nx-spread"><p class="nx-muted">Histórico de compras e autorização de contacto de cada cliente.</p><button class="nx-btn is-primary" data-act="novo">' + UI.icon('mais') + 'Novo cliente</button></div><section class="nx-card"><div class="nx-table-wrap flush"><table class="nx-table"><thead><tr><th>Cliente</th><th>Contacto</th><th>Compras</th><th>Marketing</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">' + UI.empty('Ainda sem clientes.') + '</td></tr>') + '</tbody></table></div></section>',
       actions: { novo: function () { editCliente(null); }, editar: function (id) { editCliente(S.get('clientes', id)); } } };
   } };
 
   /* ================= Definições ================= */
-  var SWATCHES = ['#0B6E8F', '#A8431A', '#1F5F3F', '#7A1F2B', '#3B3F8C', '#1A1F2B', '#C28A00'];
   R.definicoes = { perm: 'definicoes', render: function () {
     var s = S.settings();
     var fields = [{ name: 'nome', label: 'Nome da empresa', required: true }, { name: 'nif', label: 'NIF', half: true }, { name: 'telefone', label: 'Telefone', half: true }, { name: 'email', label: 'E-mail', half: true }, { name: 'garantiaMeses', label: 'Garantia por omissão', type: 'select', options: [[18, '18 meses'], [36, '36 meses']], half: true }, { name: 'morada', label: 'Morada' }];
-    return { title: 'Definições', html:
-      '<div class="nx-grid c2"><section class="nx-card"><div class="nx-card-head"><h2>Identidade da empresa</h2></div><div id="def-form">' + UI.fieldsHtml(fields, s) + '</div>' +
-      '<div class="nx-field" style="margin-top:12px"><label for="def-cor">Cor da marca</label><div class="nx-row"><input type="color" id="def-cor" value="' + esc(s.cor) + '" style="width:44px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:none"><div class="nx-swatches">' + SWATCHES.map(function (c) { return '<button type="button" data-act="cor" data-id="' + c + '" style="background:' + c + '" aria-label="Cor ' + c + '"></button>'; }).join('') + '</div></div></div>' +
-      '<div class="nx-field" style="margin-top:12px"><label for="def-logo">Logótipo (PNG, JPG ou SVG até 300 KB)</label><div class="nx-row">' + App.logoHtml(s) + '<input type="file" id="def-logo" accept="image/png,image/jpeg,image/svg+xml" class="nx-input" style="flex:1">' + (s.logo ? '<button class="nx-btn is-sm" data-act="rmLogo">Remover</button>' : '') + '</div></div>' +
+    return { title: 'Definições', sub: 'Identidade e dados da empresa', html:
+      '<div class="nx-grid c2"><section class="nx-card"><div class="nx-card-head"><div><h2>Dados da empresa</h2><p>Aparecem nos documentos e no menu</p></div></div><div id="def-form">' + UI.fieldsHtml(fields, s) + '</div>' +
       '<div class="nx-row" style="margin-top:16px"><button class="nx-btn is-primary" data-act="guardar">Guardar alterações</button></div></section>' +
-      '<section class="nx-card"><div class="nx-card-head"><h2>Dados de demonstração</h2></div><p class="nx-muted">Repõe viaturas, leads, vendas, clientes e identidade desta empresa para o estado inicial. As alterações feitas durante a apresentação são apagadas.</p><div class="nx-row" style="margin-top:14px"><button class="nx-btn is-danger" data-act="repor">Repor dados de demonstração</button><a class="nx-btn" href="#demo">' + UI.icon('info') + 'O que é demonstração?</a></div>' +
-      '<p class="nx-note" style="margin-top:16px">Os dados desta demonstração ficam apenas neste navegador e renovam-se automaticamente ao fim de 7 dias.</p></section></div>',
+      '<div class="nx-grid" style="align-content:start"><section class="nx-card"><div class="nx-card-head"><div><h2>Marca</h2><p>Nome, cor e logótipo do cliente</p></div></div><div class="nx-row" style="gap:14px">' + App.logoHtml(s) + '<div style="flex:1;min-width:0"><b style="font:700 16px var(--font-display)">' + esc(s.nome) + '</b><div class="nx-muted nx-small">Cor ' + esc(s.cor) + (s.logo ? ' · com logótipo' : ' · iniciais como logótipo') + '</div></div><button class="nx-btn" data-act="marca">' + UI.icon('paleta') + 'Personalizar</button></div></section>' +
+      '<section class="nx-card"><div class="nx-card-head"><div><h2>Dados de demonstração</h2><p>Voltar ao estado inicial</p></div></div><p class="nx-muted">Repõe viaturas, leads, vendas, clientes e identidade desta empresa. As alterações feitas durante a apresentação são apagadas.</p><div class="nx-row" style="margin-top:14px"><button class="nx-btn is-danger" data-act="repor">Repor dados de demonstração</button><a class="nx-btn" href="#demo">' + UI.icon('info') + 'O que é demonstração?</a></div>' +
+      '<p class="nx-note" style="margin-top:16px">Os dados ficam apenas neste navegador e renovam-se automaticamente ao fim de 7 dias.</p></section></div></div>',
       actions: {
-        cor: function (c) { document.getElementById('def-cor').value = c; App.applyBrand(c); },
-        guardar: function () { var form = document.querySelector('#def-form form'); if (!form.checkValidity()) { form.reportValidity(); return; } var val = UI.readForm(form, fields); val.garantiaMeses = +val.garantiaMeses; val.cor = document.getElementById('def-cor').value; S.settings(val); UI.toast('Definições guardadas'); App.refresh(); },
-        rmLogo: function () { S.settings({ logo: null }); App.refresh(); },
+        marca: function () { App.personalizar(); },
+        guardar: function () { var form = document.querySelector('#def-form form'); if (!form.checkValidity()) { form.reportValidity(); return; } var val = UI.readForm(form, fields); val.garantiaMeses = +val.garantiaMeses; S.settings(val); UI.toast('Definições guardadas'); App.refresh(); },
         repor: function () { UI.confirm('Repor dados de demonstração', 'Todas as alterações feitas nesta empresa serão apagadas. Continuar?', 'Repor dados', function () { S.reset(); App.applyBrand(S.settings().cor); UI.toast('Dados repostos'); App.refresh(); }, true); }
-      },
-      mount: function (el) {
-        el.querySelector('#def-cor').addEventListener('input', function (e) { App.applyBrand(e.target.value); });
-        el.querySelector('#def-logo').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; if (f.size > 300 * 1024) { UI.toast('Ficheiro acima de 300 KB. Escolha uma imagem mais leve.'); e.target.value = ''; return; } var rd = new FileReader(); rd.onload = function () { S.settings({ logo: rd.result }); UI.toast('Logótipo atualizado'); App.refresh(); }; rd.readAsDataURL(f); });
       } };
   } };
 
@@ -948,7 +1253,7 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
       ['Viaturas, leads, vendas e clientes', 'warn', 'Demonstração', 'Dados fictícios guardados neste navegador. Em produção: base de dados na nuvem com cópias de segurança.'],
       ['Início de sessão e perfis', 'warn', 'Demonstração', 'Escolha de perfil sem palavra-passe. Em produção: e-mail e palavra-passe, recuperação de acesso e sessões seguras.'],
       ['Isolamento de dados entre empresas', 'warn', 'Demonstração', 'Separação lógica no navegador. Em produção: regras de segurança por empresa aplicadas no servidor.'],
-      ['Fotografias das viaturas', 'warn', 'Demonstração', 'Ilustração genérica. Em produção: carregamento de fotografias reais.'],
+      ['Fotografias das viaturas', 'warn', 'Demonstração', 'Ilustração por carroçaria e cor, com uma fotografia por viatura guardada no navegador. Em produção: galeria completa na nuvem.'],
       ['Resumo de venda imprimível', 'warn', 'Demonstração', 'Documento interno. A faturação é sempre feita em programa certificado pela AT; a ligação a esse programa é um módulo opcional.'],
       ['Publicação em portais de anúncios, financiamento e assinatura digital', '', 'Não incluído', 'Desenvolvido à medida, se o cliente o pedir.']
     ];
@@ -963,15 +1268,16 @@ p { margin: 0 } a { color: var(--link) } button, input, select, textarea { font:
   var NX = window.NX, S = NX.store, L = NX.standLogic;
   NX.app.start({
     product: 'stand', nome: 'Noveraxis Stand', nomeCurto: 'Gestão de stand', descricao: 'Gestão comercial de stands automóveis: stock, margens, leads e vendas num só lugar.',
-    dataVersion: 3, home: 'painel', tenants: NX.standTenants, seed: NX.standSeed, routes: NX.standRoutes,
+    dataVersion: 4, alerts: NX.standAlerts, search: NX.standSearch, searchHint: 'Procurar viatura, matrícula ou cliente',
+    destaques: [['tendencia', 'Margem real por viatura'], ['leads', 'Leads sem esquecimentos'], ['calculadora', 'Simulador de financiamento'], ['escudo', 'Dados separados por empresa']], home: 'painel', tenants: NX.standTenants, seed: NX.standSeed, routes: NX.standRoutes,
     nav: [
-      { route: 'painel', label: 'Painel', icon: 'painel', match: ['painel'] },
-      { route: 'viaturas', label: 'Viaturas', icon: 'carro', match: ['viaturas', 'viatura'], count: function () { return S.list('viaturas').filter(L.emStock).length; } },
-      { route: 'leads', label: 'Leads', icon: 'leads', match: ['leads'], count: function () { return S.list('leads').filter(function (l) { return L.FASES_ATIVAS.indexOf(l.fase) >= 0; }).length; } },
-      { route: 'vendas', label: 'Vendas', icon: 'vendas', match: ['vendas', 'venda'] },
-      { route: 'clientes', label: 'Clientes', icon: 'clientes', match: ['clientes'] },
-      { route: 'definicoes', label: 'Definições', icon: 'definicoes', match: ['definicoes'], perm: 'definicoes' },
-      { route: 'demo', label: 'Sobre a demo', icon: 'info', match: ['demo'] }
+      { grupo: 'Geral', route: 'painel', label: 'Painel', icon: 'painel', match: ['painel'] },
+      { grupo: 'Negócio', route: 'viaturas', label: 'Viaturas', icon: 'carro', match: ['viaturas', 'viatura'], count: function () { return S.list('viaturas').filter(L.emStock).length; } },
+      { grupo: 'Negócio', route: 'leads', label: 'Leads', icon: 'leads', match: ['leads'], count: function () { return S.list('leads').filter(function (l) { return L.FASES_ATIVAS.indexOf(l.fase) >= 0; }).length; } },
+      { grupo: 'Negócio', route: 'vendas', label: 'Vendas', icon: 'vendas', match: ['vendas', 'venda'] },
+      { grupo: 'Negócio', route: 'clientes', label: 'Clientes', icon: 'clientes', match: ['clientes'] },
+      { grupo: 'Sistema', route: 'definicoes', label: 'Definições', icon: 'definicoes', match: ['definicoes'], perm: 'definicoes' },
+      { grupo: 'Sistema', route: 'demo', label: 'Sobre a demo', icon: 'info', match: ['demo'] }
     ]
   });
 })();

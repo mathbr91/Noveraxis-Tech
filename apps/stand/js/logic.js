@@ -33,5 +33,8 @@
   L.faixaStock = function (dias) { return dias <= 30 ? 0 : dias <= 60 ? 1 : dias <= 90 ? 2 : 3; };
   L.FAIXAS = ['0–30 dias', '31–60 dias', '61–90 dias', '+90 dias'];
   L.garantiaAte = function (venda) { return NX.util.addMonths(venda.data, venda.garantiaMeses || 18); };
+  /* Prestação mensal constante (sistema francês). tan em %, ex.: 8.5. Simulação indicativa. */
+  L.prestacao = function (capital, tan, meses) { if (capital <= 0 || meses <= 0) return 0; var i = tan / 1200; return i === 0 ? capital / meses : capital * i / (1 - Math.pow(1 + i, -meses)); };
+  L.TIPOS = [['hatch', 'Utilitário / compacto'], ['suv', 'SUV'], ['sedan', 'Berlina'], ['carrinha', 'Carrinha']];
   L.nomeViatura = function (v) { return v.marca + ' ' + v.modelo; };
 })();

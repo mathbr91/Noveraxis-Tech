@@ -21,4 +21,5 @@ assert.deepEqual([0, 30, 31, 60, 61, 90, 91].map(L.faixaStock), [0, 0, 1, 1, 2, 
 assert.equal(L.garantiaAte({ data: '2026-08-31', garantiaMeses: 18 }), '2028-02-29'); // fim de mês em ano bissexto
 assert.equal(U.addMonths('2026-01-31', 1), '2026-02-28');
 assert.equal(U.days('2026-03-28', '2026-03-30'), 2);     // atravessa mudança de hora
+near(L.prestacao(12000, 0, 48), 250); near(L.prestacao(10000, 12, 12), 888.49); assert.equal(L.prestacao(0, 8, 48), 0); // financiamento
 console.log('OK — regras de negócio validadas');

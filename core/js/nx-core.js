@@ -69,6 +69,7 @@
         if (!db || db.version !== o.version || stale) seedNow(); else ctx.db = db;
       },
       close: function () { ctx = null; },
+      peekSettings: function (product, tenantId) { var db = adapter.load('nx:' + product + ':' + tenantId + ':db'); return db && db.data && db.data.settings || null; },
       isOpen: function () { return !!ctx; },
       tenantId: function () { return ctx && ctx.tenantId; },
       reset: function () { seedNow(); },
