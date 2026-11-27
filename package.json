@@ -1,0 +1,11 @@
+{
+  "name": "noveraxis-tech",
+  "private": true,
+  "description": "Produtos Noveraxis Tech: Stand, Oficina, Rent",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test-logic.mjs",
+    "smoke": "node tools/build.mjs && node tools/smoke.mjs",
+    "serve": "npx --yes serve -l 8080 ."
+  }
+}
