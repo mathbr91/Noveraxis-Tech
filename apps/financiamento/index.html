@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador MASM CAR</title>
+<meta name="claude:search" content="Simulador de financiamentos da MASM CAR para automóvel, habitação e crédito pessoal em Portugal. Calcula prestação, TAEG, MTIC, imposto do selo, IMT, taxa de esforço, plano de pagamentos e amortizações antecipadas, compara cenários e prepara uma simulação para o cliente. Calculadora de crédito com cabeçalho escuro e verde.">
+<link rel="icon" type="image/png" href="img/masmcar-icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+<header class="topo">
+  <div class="larg barra">
+    <img id="logo" src="img/masmcar-logo.png" width="407" height="104" alt="MASM CAR, consultor digital de automóveis">
+    <div class="tipos" role="group" aria-label="Tipo de financiamento" id="tipos"></div>
+  </div>
+</header>
+<main>
+  <section class="palco">
+    <div class="larg duas">
+      <form id="form" autocomplete="off" aria-label="Dados do financiamento"></form>
+      <div class="lado"><div class="res" id="res" aria-live="polite"></div></div>
+    </div>
+  </section>
+  <section class="faixa"><div class="larg">
+    <h2>Verificações antes de avançar</h2>
+    <div id="checks"></div>
+  </div></section>
+  <section class="faixa alt" id="sec-casa" hidden><div class="larg">
+    <h2>Dinheiro necessário no dia da escritura</h2>
+    <div id="escritura"></div>
+  </div></section>
+  <section class="faixa"><div class="larg">
+    <h2>Que prazo compensa</h2>
+    <p class="nota">Toque num prazo para o aplicar. A barra mostra o custo total do crédito.</p>
+    <div id="prazos"></div>
+    <div id="sens"></div>
+  </div></section>
+  <section class="faixa alt"><div class="larg">
+    <h2>Amortizar antes do fim</h2>
+    <div class="duas-iguais"><form id="form-extra" autocomplete="off" aria-label="Amortização antecipada"></form><div id="extra" aria-live="polite"></div></div>
+  </div></section>
+  <section class="faixa"><div class="larg">
+    <div class="cab"><h2>Plano de pagamentos</h2><div class="acoes"><div class="seg" id="vista"></div><button type="button" data-a="csv" class="so-local">Exportar CSV</button></div></div>
+    <svg id="graf" role="img" aria-label="Evolução do capital em dívida"></svg>
+    <p class="nota" id="graf-nota"></p>
+    <div class="scroll" id="plano"></div>
+  </div></section>
+  <section class="faixa alt"><div class="larg">
+    <div class="cab"><h2>Comparar cenários</h2><div class="acoes"><button type="button" data-a="guardar" class="prim">Guardar cenário atual</button></div></div>
+    <div id="cenarios"></div>
+  </div></section>
+  <section class="faixa"><div class="larg">
+    <h2>Simulação para o cliente</h2>
+    <div class="duas-iguais">
+      <form id="form-cli" autocomplete="off" aria-label="Dados para a simulação do cliente"></form>
+      <div><textarea id="msg" readonly rows="13" aria-label="Texto da simulação"></textarea>
+      <div class="acoes"><button type="button" data-a="copiar" class="prim">Copiar texto</button><button type="button" data-a="imprimir" class="so-local">Imprimir ou guardar PDF</button></div></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="larg" id="rodape"></div></footer>
+<div class="fixa" id="fixa"></div>
+</div>
+<div id="papel"></div>
+<div id="aviso" role="status"></div>
+<script src="js/regras.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
