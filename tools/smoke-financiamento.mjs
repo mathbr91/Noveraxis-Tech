@@ -32,6 +32,9 @@ for (const [nome, viewport, colorScheme] of [['pc', { width: 1366, height: 850 }
   if (nome === 'pc') {
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('[data-a=csv]')]); assert.match(d.suggestedFilename(), /\.csv$/);
     await p.evaluate(() => dispatchEvent(new Event('beforeprint'))); assert.equal(await p.locator('#papel img').count(), 1, 'nome do cliente escapado');
+    // Margens próprias do documento, mesmo quando a impressora (Android) tem margem zero
+    await p.emulateMedia({ media: 'print' }); const m = await p.evaluate(() => { const r = document.querySelector('#papel header').getBoundingClientRect(), g = s => getComputedStyle(document.querySelector(s)); return [r.left, r.top, innerWidth - r.right, g('#papel .mt').display, g('#papel .mt').breakInside]; });
+    assert.ok(m[0] > 50 && m[1] > 45 && m[2] > 50, 'margens do PDF: ' + m); assert.deepEqual(m.slice(3), ['table-header-group', 'avoid'], 'margem repetida em cada página'); await p.emulateMedia({ media: null });
     if (shots) await p.pdf({ path: `${shots}/proposta.pdf`, preferCSSPageSize: true });
   }
   await p.click('#t-casa'); await p.click('#b-taxa-mista'); await p.click('#d3 summary'); await p.fill('#c-rendimento', '3000'); assert.match(await p.locator('#checks').innerText(), /p\.p\. mais alta/);

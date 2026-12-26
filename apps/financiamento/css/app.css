@@ -91,10 +91,20 @@ footer { background: var(--noite); color: #b9c8d0; font-size: 14px; padding-bloc
   .bl div { grid-template-columns: 1fr auto } .bl i { grid-column: 1 / -1 } table { font-size: 14px } th, td { padding: 8px 7px }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+/* Documento A4. As margens fazem parte do conteúdo (cabeçalho e rodapé vazios que se repetem em cada página),
+   porque a impressão do Android ignora as margens de @page e usa as da impressora, que no PDF são zero. */
 @media print {
-  :root, :root[data-theme] { color-scheme: light } @page { size: A4; margin: 12mm }
-  #app, #aviso { display: none !important } #papel { display: block; font-size: 10.5pt; color: #081018; background: #fff } body { background: #fff }
-  #papel header { background: #081018; padding: 5mm 7mm; border-radius: 3mm; display: flex; justify-content: space-between; align-items: center; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact } #papel header img { width: 58mm }
-  #papel h1 { font-size: 19pt; margin: 7mm 0 1mm } #papel h2 { font-size: 13pt; margin: 6mm 0 2mm } #papel .p { font: 600 28pt Outfit, sans-serif; color: #00702a; margin: 3mm 0 }
-  #papel dl { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 1.6mm 6mm; margin: 0 } #papel dt { color: #4b5a63 } #papel dd { margin: 0; text-align: right; font-weight: 600 } #papel table { font-size: 9pt } #papel th, #papel td { padding: 1.1mm 2mm; border-color: #ccd7d1 } #papel tr { break-inside: avoid } #papel .leg { font-size: 8.5pt; color: #4b5a63; margin-top: 5mm; display: block }
+  :root, :root[data-theme] { color-scheme: light } @page { size: A4; margin: 0 }
+  html, body { background: #fff; margin: 0; padding: 0; overflow: visible }
+  #app, #aviso { display: none !important }
+  #papel { display: table; table-layout: fixed; width: 100%; font-size: 10.5pt; line-height: 1.4; color: #081018 }
+  #papel * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  #papel .mt { display: table-header-group; break-inside: avoid } #papel .mb { display: table-footer-group; break-inside: avoid } #papel .mt i, #papel .mb i { display: block; height: 14mm }
+  #papel .corpo { display: table-row-group } #papel .corpo > div { padding: 0 16mm }
+  #papel header { background: #081018; color: #fff; padding: 5mm 6mm; border-radius: 3mm; display: flex; justify-content: space-between; align-items: center } #papel header img { width: 56mm; height: auto; display: block } #papel header span { text-align: right; font-size: 9.5pt; line-height: 1.35 }
+  #papel h1 { font-size: 19pt; margin: 8mm 0 2mm } #papel h2 { font-size: 13pt; margin: 8mm 0 3mm; break-after: avoid } #papel .cl { margin: 0 0 .5mm; overflow-wrap: anywhere }
+  #papel .p { background: #eef4f0; border-radius: 3mm; padding: 4mm 6mm; margin: 5mm 0; display: flex; justify-content: space-between; align-items: center; break-inside: avoid } #papel .p b { font: 600 25pt/1.1 Outfit, sans-serif; color: #00702a; white-space: nowrap } #papel .p span { display: block; font-size: 9.5pt; color: #4b5a63 } #papel .p div:last-child { text-align: right } #papel .p em { font: 600 15pt/1.2 Outfit, sans-serif }
+  #papel dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; margin: 0 } #papel dl div { display: flex; justify-content: space-between; gap: 4mm; padding: 1.7mm 0; border-bottom: .3mm solid #ccd7d1; break-inside: avoid } #papel dt { color: #4b5a63 } #papel dd { margin: 0; text-align: right; font-weight: 600; white-space: nowrap }
+  #papel table { font-size: 8.5pt; width: 100% } #papel th, #papel td { padding: 1.3mm 1.5mm; border-color: #ccd7d1 } #papel th { color: #4b5a63; white-space: normal; vertical-align: bottom } #papel tr { break-inside: avoid }
+  #papel .legal { font-size: 8.5pt; color: #4b5a63; margin-top: 6mm; break-inside: avoid }
 }

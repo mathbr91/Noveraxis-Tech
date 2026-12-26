@@ -247,7 +247,13 @@
     t.push('', 'Simulação de ' + dataPt(hoje()) + '. ' + LEGAL); $('msg').value = t.join('\n').replace(/\u00a0/g, ' ');
   }
   function papel() {
-    var c = S.cli; $('papel').innerHTML = '<header><img src="' + $('logo').src + '" alt="MASM CAR"><span>' + dataPt(hoje()) + '</span></header><h1>Simulação de ' + { auto: 'financiamento automóvel', casa: 'crédito à habitação', pessoal: 'crédito pessoal' }[S.tipo] + '</h1>' + [c.nome, c.bem].filter(Boolean).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '<div class="p">' + eur(A.s.prestacao) + ' por mês</div><dl>' + resumo().map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' + (c.notas ? '<h2>Observações</h2><p>' + esc(c.notas) + '</p>' : '') + '<h2>Plano por ano</h2>' + tabela(anual(A.s.linhas), true) + '<p class="leg">' + LEGAL + '</p>' + (c.consultor ? '<p>' + esc(c.consultor) + '</p>' : '');
+    var c = S.cli, s = A.s, margem = '<i></i>', fora = /^(TAEG|MTIC)$/;
+    $('papel').innerHTML = '<div class="mt">' + margem + '</div><div class="mb">' + margem + '</div><div class="corpo"><div>' +
+      '<header><img src="' + $('logo').src + '" alt="MASM CAR"><span>' + dataPt(hoje()) + (c.consultor ? '<br>' + esc(c.consultor) : '') + '</span></header>' +
+      '<h1>Simulação de ' + { auto: 'financiamento automóvel', casa: 'crédito à habitação', pessoal: 'crédito pessoal' }[S.tipo] + '</h1>' + [c.nome, c.bem].filter(Boolean).map(function (x) { return '<p class="cl">' + esc(x) + '</p>'; }).join('') +
+      '<div class="p"><div><span>Prestação mensal</span><b>' + eur(s.prestacao) + '</b></div><div><span>TAEG</span><em>' + (s.taeg == null ? 'n/d' : pct(s.taeg, 1)) + '</em></div><div><span>Total a pagar (MTIC)</span><em>' + eur(s.mtic) + '</em></div></div>' +
+      '<dl>' + resumo().filter(function (x) { return !fora.test(x[0]); }).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' + (c.notas ? '<h2>Observações</h2><p class="cl">' + esc(c.notas) + '</p>' : '') +
+      '<h2>Plano de pagamentos por ano</h2>' + tabela(anual(s.linhas), true) + '<p class="legal">' + LEGAL + '</p></div></div>';
   }
   window.addEventListener('beforeprint', function () { if (A.s) papel(); });
 
