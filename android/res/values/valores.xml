@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nome">MASM CAR</string>
+  <color name="noite">#081018</color>
+  <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/noite</item>
+    <item name="android:statusBarColor">@color/noite</item>
+    <item name="android:navigationBarColor">@color/noite</item>
+    <item name="android:colorAccent">#00893a</item>
+  </style>
+</resources>

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var C = window.CALC, R = window.REGRAS, $ = function (id) { return document.getElementById(id); };
-  var CHAVE = 'masmcar-financiamento-v1', embebido = window.self !== window.top;
+  var CHAVE = 'masmcar-financiamento-v1', embebido = window.self !== window.top, app = window.MasmApp; // app: funções do telemóvel, só no APK
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var fmt = function (v, d) { return new Intl.NumberFormat('pt-PT', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }).format(v); };
   var eur = function (v) { return fmt(v, 2) + '\u00a0€'; }, eur0 = function (v) { return fmt(v, 0) + '\u00a0€'; }, pct = function (v, d) { return fmt(v, d == null ? 2 : d) + '\u00a0%'; };
@@ -253,9 +253,10 @@
 
   /* ---------- Interação ---------- */
   var tAviso; function aviso(t) { $('aviso').textContent = t; $('aviso').classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(function () { $('aviso').classList.remove('on'); }, 2600); }
-  function copiar() { var m = $('msg'), ok = function () { aviso('Texto copiado'); }, alt = function () { m.focus(); m.select(); try { if (document.execCommand('copy')) return ok(); } catch (e) { /* segue */ } aviso('Texto selecionado: copie com Ctrl+C'); }; if (navigator.clipboard) navigator.clipboard.writeText(m.value).then(ok, alt); else alt(); }
+  function copiar() { if (app) { app.copiar($('msg').value); return aviso('Texto copiado'); } var m = $('msg'), ok = function () { aviso('Texto copiado'); }, alt = function () { m.focus(); m.select(); try { if (document.execCommand('copy')) return ok(); } catch (e) { /* segue */ } aviso('Texto selecionado: copie com Ctrl+C'); }; if (navigator.clipboard) navigator.clipboard.writeText(m.value).then(ok, alt); else alt(); }
   function csv() {
     var n = function (v) { return v.toFixed(2).replace('.', ','); }, t = ['N.º;Data;Total;Capital;Juros;Imposto do selo;Seguro;Comissão;Capital em dívida'].concat(A.s.linhas.map(function (x) { return [x.n, dataPt(x.data)].concat([x.total, x.capital, x.juros, x.selo, x.seguro, x.comissao, x.saldo].map(n)).join(';'); })).join('\r\n');
+    if (app) return app.guardar('masmcar-plano-pagamentos.csv', '\ufeff' + t);
     var a = document.createElement('a'), u = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/csv;charset=utf-8' })); a.href = u; a.download = 'masmcar-plano-pagamentos.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
   }
   var acoes = {
@@ -263,7 +264,8 @@
     abrir: function (b) { var c = S.cen[b.dataset.i]; S.tipo = c.tipo; Object.assign(S.f[c.tipo], c.f); tudo(); window.scrollTo(0, 0); },
     apagar: function (b) { S.cen.splice(b.dataset.i, 1); gravar(); cenarios(); },
     limpar: function () { S.f[S.tipo] = inicial().f[S.tipo]; tudo(); aviso('Valores de exemplo repostos'); },
-    copiar: copiar, csv: csv, imprimir: function () { window.print(); }
+    copiar: copiar, csv: csv, partilhar: function () { app.partilhar($('msg').value); },
+    imprimir: function () { if (!app) return window.print(); papel(); var i = document.querySelector('#papel img'), ir = function () { app.imprimir('MASM CAR - Simulação'); }; i.decode ? i.decode().then(ir, ir) : ir(); }
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
@@ -298,7 +300,11 @@
   function tudo() { desenhaForm(); calcular(); }
 
   if (embebido) document.querySelectorAll('.so-local').forEach(function (b) { b.hidden = true; });
-  $('rodape').innerHTML = '<p>' + LEGAL + '</p><p>Parâmetros recolhidos em ' + dataPt(R.recolha) + ': TAEG máximas até ' + dataPt(R.taegMax[R.taegMax.length - 1].ate) + ', Euribor (' + R.euribor.nome + '), IMT do continente para 2026 e 2027, Recomendação Macroprudencial 1/2026. Os dados ficam só neste navegador.</p>';
+  if (app) {
+    document.querySelectorAll('.so-app').forEach(function (b) { b.hidden = false; });
+    if (!(window.CSS && CSS.supports('color', 'light-dark(#fff,#000)'))) setTimeout(function () { aviso('Atualize o «Android System WebView» na Play Store para ver as cores corretas'); }, 500);
+  }
+  $('rodape').innerHTML = '<p>' + LEGAL + '</p><p>Parâmetros recolhidos em ' + dataPt(R.recolha) + ': TAEG máximas até ' + dataPt(R.taegMax[R.taegMax.length - 1].ate) + ', Euribor (' + R.euribor.nome + '), IMT do continente para 2026 e 2027, Recomendação Macroprudencial 1/2026. Os dados ficam só neste ' + (app ? 'telemóvel.</p><p>Versão ' + esc(app.versao()) : 'navegador.') + '</p>';
   desenhaCli(); tudo();
   var ro = new ResizeObserver(grafico); ro.observe($('graf'));
 })();

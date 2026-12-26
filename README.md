@@ -20,6 +20,11 @@ Abrir `dist/noveraxis-financiamento.html` com duplo clique. Os valores legais e 
 imposto do selo, IMT, limites do Banco de Portugal) estão todos em `apps/financiamento/js/regras.js`.
 **Rever em cada trimestre**, quando o Banco de Portugal publica novas TAEG máximas, e em janeiro (IMT); depois `npm run build`.
 
+### App Android
+
+`tools/build-apk.sh 1.0.1 2` gera `dist/masmcar-simulador-1.0.1.apk` (requisitos no topo do script). A chave de assinatura
+**não está no repositório** e tem de ser sempre a mesma; sem ela não é possível atualizar a app já instalada.
+
 ## Comandos
 
 | Comando | O que faz |

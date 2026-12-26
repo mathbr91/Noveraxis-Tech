@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sem permissões: a app não acede à Internet nem a ficheiros do telemóvel. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pt.masmcar.simulador">
+  <application android:label="@string/nome" android:icon="@mipmap/icone" android:theme="@style/App"
+      android:allowBackup="false" android:supportsRtl="false">
+    <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
